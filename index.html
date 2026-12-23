@@ -36,14 +36,17 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous">
 
     <!-- Customized Bootstrap Stylesheet -->
-    <link href="css/style.css?v=2.6" rel="stylesheet">
+    <link href="css/style.css?v=2.7" rel="stylesheet">
 
     <!-- Web App Manifest (PWA & Offline Access) -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#7c141d">
 
     <!-- Himachali Royal Vedic & Modern Minimalist Custom Styles -->
-    <link href="css/himachali-vedic.css?v=2.6" rel="stylesheet">
+    <link href="css/himachali-vedic.css?v=2.7" rel="stylesheet">
+
+    <!-- Compact layout, wedding decor & animations -->
+    <link href="css/wedding-enhance.css?v=2.7" rel="stylesheet">
 </head>
 
 <body data-spy="scroll" data-target=".navbar" data-offset="75">
@@ -119,10 +122,12 @@
 
     <!-- Hero / Celebration Banner with Full Wedding Invitation Card & PDF Download -->
     <section class="himachali-hero" id="home">
+        <div class="hero-toran" aria-hidden="true"></div>
+        <div class="hero-petals" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="container position-relative" style="z-index: 2;">
             <div class="row align-items-center">
                 <!-- Left Column: Couple Titles, Countdown & PDF Download Buttons -->
-                <div class="col-lg-7 text-lg-left text-center mb-5 mb-lg-0">
+                <div class="col-lg-7 text-lg-left text-center mb-5 mb-lg-0 hero-enter">
                     <div class="mb-3">
                         <span class="vivah-hero-pill">
                             सादर विवाह निमंत्रण • Wedding Invitation
@@ -176,7 +181,7 @@
                                 <div class="countdown-num" id="countMinutes">--</div>
                                 <div class="countdown-label">Mins</div>
                             </div>
-                            <div class="countdown-box">
+                            <div class="countdown-box" id="countSecondsBox">
                                 <div class="countdown-num" id="countSeconds">--</div>
                                 <div class="countdown-label">Secs</div>
                             </div>
@@ -209,7 +214,7 @@
                 </div>
 
                 <!-- Right Column: Royal HD Video Invitation & Digital Showcase -->
-                <div class="col-lg-5 text-center">
+                <div class="col-lg-5 text-center hero-enter-right">
                     <div class="royal-card-showcase">
                         <div class="invitation-badge-top">
                             <i class="fas fa-play-circle mr-1 text-warning"></i> Video Invitation
@@ -417,9 +422,6 @@
                 <div class="traditional-divider">
                     <i class="far fa-calendar-check"></i>
                 </div>
-                <p class="text-muted mt-2">
-                    Please join us for each auspicious ceremony as per the schedules below:
-                </p>
                 <!-- Add to Calendar Bar -->
                 <div class="calendar-action-wrap mb-4">
                     <span class="text-muted small font-weight-bold mr-2"><i class="far fa-bell text-warning mr-1"></i> Save to Calendar:</span>
@@ -518,7 +520,7 @@
                     </div>
 
                     <!-- Ritual 4: Grand Jai Mala -->
-                    <div class="col-lg-6 col-md-6 mb-4">
+                    <div class="col-lg-4 col-md-6 mb-4">
                         <div class="ritual-card highlight-ritual">
                             <div>
                                 <div class="ritual-icon-bubble" style="background: #ffe3e6; color: #7c141d;">
@@ -541,7 +543,7 @@
                     </div>
 
                     <!-- Ritual 5: Sacred Pheras & Lagan -->
-                    <div class="col-lg-6 col-md-6 mb-4">
+                    <div class="col-lg-4 col-md-6 mb-4">
                         <div class="ritual-card highlight-ritual">
                             <div>
                                 <div class="ritual-icon-bubble" style="background: #fff4de; color: #b85d19;">
@@ -564,26 +566,24 @@
                     </div>
 
                     <!-- Ritual 6: Bidai & Vadhu Pravesh -->
-                    <div class="col-lg-12 mb-4">
+                    <div class="col-lg-4 col-md-6 mb-4">
                         <div class="ritual-card">
-                            <div class="row align-items-center">
-                                <div class="col-md-8">
-                                    <span class="ritual-badge">Day 3 • 03 Feb 2027</span>
-                                    <h4 class="font-weight-bold text-dark mb-1">Bidai Ceremony &amp; Vadhu Pravesh</h4>
-                                    <small class="text-muted d-block mb-2 font-weight-bold">विदाई समारोह एवं वधू प्रवेश</small>
-                                    <div class="ritual-time-badge">
-                                        <i class="far fa-clock"></i> 07:00 AM onwards
-                                    </div>
-                                    <p class="text-muted mb-0" style="font-size: 14px;">
-                                        With heartfelt blessings, Kanika bids farewell to her maternal home, followed by her auspicious entry (वधू प्रवेश) into the groom's home.
-                                    </p>
+                            <div>
+                                <div class="ritual-icon-bubble">
+                                    <i class="fas fa-hand-holding-heart"></i>
                                 </div>
-                                <div class="col-md-4 text-md-right mt-3 mt-md-0">
-                                    <div class="ritual-location-tag d-inline-block text-left">
-                                        <i class="fas fa-home text-warning mr-1"></i> <strong>Bride's Residence:</strong> Dugha Kalan<br>
-                                        <i class="fas fa-home text-warning mr-1"></i> <strong>Groom's Home:</strong> VPO Gahli
-                                    </div>
+                                <span class="ritual-badge">Day 3 • 03 Feb 2027</span>
+                                <h4 class="font-weight-bold text-dark mb-1">Bidai &amp; Vadhu Pravesh</h4>
+                                <small class="text-muted d-block mb-2 font-weight-bold">विदाई समारोह एवं वधू प्रवेश</small>
+                                <div class="ritual-time-badge">
+                                    <i class="far fa-clock"></i> 07:00 AM onwards
                                 </div>
+                                <p class="text-muted mb-0" style="font-size: 13.5px;">
+                                    Kanika bids farewell to her maternal home with heartfelt blessings, followed by her auspicious entry into the groom's home.
+                                </p>
+                            </div>
+                            <div class="ritual-location-tag">
+                                <i class="fas fa-home text-warning mr-1"></i> <strong>Venue:</strong> Dugha Kalan &rarr; VPO Gahli
                             </div>
                         </div>
                     </div>
@@ -813,95 +813,33 @@
                     <i class="fas fa-camera-retro"></i>
                 </div>
                 <p class="text-muted mt-2 mx-auto" style="max-width: 750px; font-size: 15px;">
-                    "Every captured smile and candid moment adds to the magic of our new beginning. We warmly invite all our family and friends to upload the wonderful pictures and videos you take, or download high-resolution wedding photos directly from our shared Google Photos album!"
+                    Captured a beautiful moment? Add your photos and videos to our shared album, and download the wedding photos anytime.
                     <br><span class="text-dark font-weight-bold" style="font-size: 13.5px;">(कृपया शादी की खूबसूरत तस्वीरें एवं वीडियो हमारे गूगल फोटोज एल्बम में अपलोड करें अथवा डाउनलोड करें)</span>
                 </p>
             </div>
 
-            <div class="row align-items-stretch mt-4">
-                <!-- Left: Upload Photos Card with Multi-select -->
-                <div class="col-lg-7 mb-4">
-                    <div class="photo-drive-card h-100 p-4">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="drive-icon-badge mr-3">
-                                <i class="fas fa-cloud-upload-alt fa-2x text-warning"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-weight-bold mb-1 text-dark">
-                                    <i class="fas fa-images text-warning mr-1"></i> Upload Your Photos &amp; Videos
-                                </h4>
-                                <small class="text-muted font-weight-bold">मल्टीपल फोटो एवं वीडियो सीधे गूगल फोटोज एल्बम में अपलोड करें</small>
-                            </div>
+            <div class="photo-drive-card compact-drive-card p-4 mx-auto">
+                <div class="row align-items-center">
+                    <div class="col-md-8 text-center text-md-left">
+                        <h4 class="font-weight-bold mb-1 text-dark"><i class="fas fa-images text-warning mr-2"></i>Share &amp; Download Photos</h4>
+                        <small class="text-muted font-weight-bold d-block mb-3">शादी की तस्वीरें एवं वीडियो अपलोड करें या डाउनलोड करें</small>
+                        <div class="drive-steps-inline mb-3">
+                            <span><b>1</b> Open the album</span>
+                            <span><b>2</b> Tap &ldquo;Add photos (+)&rdquo;</span>
+                            <span><b>3</b> Select &amp; tap Done</span>
                         </div>
-
-                        <p style="color: #444444 !important; font-size: 14.5px; line-height: 1.6;">
-                            Did you take photos during Mehndi, Haldi, Sehra Bandi, Jai Mala, Lagan, or the royal Himachali Dhaam? Share them with Vikas &amp; Kanika so we don't miss a single cherished memory!
-                        </p>
-                        <!-- Direct Google Photos Upload Button -->
-                        <div class="text-center pt-2">
-                            <a href="https://photos.app.goo.gl/CPy5a3HJYWApeQdR8" target="_blank" rel="noopener noreferrer" class="btn btn-royal-primary btn-block py-3 font-weight-bold rounded-pill shadow">
-                                <i class="fas fa-images mr-2"></i> Open Album &amp; Add Your Photos
-                            </a>
-                            <small class="text-muted d-block mt-2" style="font-size: 12px;">
-                                <i class="fas fa-lock-open text-success mr-1"></i> Shared Google Photos Album • Anyone with link can view and add photos
-                            </small>
-                        </div>
-
-                        <!-- 3-Step Simple Guide -->
-                        <div class="drive-steps-guide mt-4 pt-3 border-top">
-                            <h6 class="font-weight-bold text-dark mb-2" style="font-size: 13px;">
-                                <i class="fas fa-info-circle text-primary mr-1"></i> 3 Simple Steps to Upload to Google Photos:
-                            </h6>
-                            <div class="row text-muted" style="font-size: 12px;">
-                                <div class="col-4 text-center">
-                                    <span class="step-circle">1</span>
-                                    <div>Click <strong>"Open Google Photos Album"</strong> above</div>
-                                </div>
-                                <div class="col-4 text-center">
-                                    <span class="step-circle">2</span>
-                                    <div>Tap <strong>"Add Photos (+)"</strong> icon</div>
-                                </div>
-                                <div class="col-4 text-center">
-                                    <span class="step-circle">3</span>
-                                    <div>Select all your photos &amp; tap <strong>Done</strong>!</div>
-                                </div>
-                            </div>
-                        </div>
+                        <a href="https://photos.app.goo.gl/CPy5a3HJYWApeQdR8" target="_blank" rel="noopener noreferrer" class="btn btn-royal-primary py-3 px-4 font-weight-bold rounded-pill shadow">
+                            <i class="fas fa-images mr-2"></i> Open Google Photos Album
+                        </a>
+                        <small class="text-muted d-block mt-2" style="font-size: 12px;">
+                            <i class="fas fa-lock-open text-success mr-1"></i> Anyone with the link can view and add photos
+                        </small>
                     </div>
-                </div>
-
-                <!-- Right: Download Wedding Album & QR Code Card -->
-                <div class="col-lg-5 mb-4">
-                    <div class="photo-drive-card h-100 p-4 text-center d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="drive-icon-badge mx-auto mb-3">
-                                <i class="fas fa-cloud-download-alt fa-2x text-warning"></i>
-                            </div>
-                            <h4 class="font-weight-bold mb-1 text-dark">
-                                View &amp; Download Photos
-                            </h4>
-                            <small class="text-muted font-weight-bold d-block mb-3">शादी की तस्वीरें देखें व हाई-क्वालिटी में डाउनलोड करें</small>
-
-                            <p style="color: #444444 !important; font-size: 14px; line-height: 1.6;">
-                                Relive the auspicious wedding memories! Browse through the official gallery, candid shots, and rituals album and download full-resolution images anytime.
-                            </p>
-
-                            <!-- QR Code for Quick Mobile Access at Venue -->
-                            <div class="drive-qr-box my-3 p-3 mx-auto" style="max-width: 210px; background: #fff; border: 2px dashed #c69234; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-                                <img src="img/google-drive-qr.png" alt="Scan to open Wedding Google Photos Album" class="img-fluid rounded mb-2" style="width: 150px; height: 150px;">
-                                <div class="font-weight-bold text-dark" style="font-size: 11.5px;">
-                                    <i class="fas fa-qrcode mr-1 text-danger"></i> Scan with Phone Camera
-                                </div>
-                                <small class="text-muted" style="font-size: 10.5px;">To upload or download instantly</small>
-                            </div>
-                        </div>
-
-                        <div class="pt-2">
-                            <a href="https://photos.app.goo.gl/CPy5a3HJYWApeQdR8" target="_blank" rel="noopener noreferrer" class="btn btn-warning btn-block py-3 font-weight-bold rounded-pill text-dark shadow-sm">
-                                <i class="fas fa-download mr-2 text-danger"></i> View &amp; Download Album (गूगल फोटोज एल्बम)
-                            </a>
-                            <div class="mt-2 text-truncate" style="font-size: 11.5px; color: #888;">
-                                <i class="fas fa-link mr-1"></i> photos.app.goo.gl/CPy5a3HJYWApeQdR8
+                    <div class="col-md-4 text-center d-none d-md-block">
+                        <div class="drive-qr-box p-3 mx-auto">
+                            <img src="img/google-drive-qr.png" alt="QR code for the wedding Google Photos album" width="140" height="140" class="img-fluid rounded mb-2">
+                            <div class="font-weight-bold text-dark" style="font-size: 12px;">
+                                <i class="fas fa-qrcode mr-1 text-danger"></i> Scan with phone camera
                             </div>
                         </div>
                     </div>
@@ -931,7 +869,7 @@
             <div class="row align-items-stretch mt-4">
                 <!-- Left: Ancestral Warmth Card -->
                 <div class="col-lg-6 mb-4">
-                    <div class="bg-white rounded p-4 p-md-5 border shadow-sm h-100" style="border: 2px solid #e8c68a !important; border-radius: 16px;">
+                    <div class="bg-white rounded p-4 border shadow-sm h-100 welcome-card d-flex flex-column justify-content-center" style="border: 2px solid #e8c68a !important; border-radius: 16px;">
                         <div class="d-flex align-items-center mb-3">
                             <div class="drive-icon-badge mr-3" style="background: linear-gradient(135deg, #7c141d 0%, #500a10 100%);">
                                 <i class="fas fa-home fa-lg text-warning"></i>
@@ -959,7 +897,7 @@
 
                 <!-- Right: Contact & Directions Card -->
                 <div class="col-lg-6 mb-4">
-                    <div class="bg-white rounded p-4 p-md-5 border shadow-sm h-100 text-center d-flex flex-column justify-content-between" style="border: 2px solid #e8c68a !important; border-radius: 16px;">
+                    <div class="bg-white rounded p-4 border shadow-sm h-100 welcome-card text-center d-flex flex-column justify-content-between" style="border: 2px solid #e8c68a !important; border-radius: 16px;">
                         <div>
                             <div class="drive-icon-badge mx-auto mb-3" style="background: linear-gradient(135deg, #7c141d 0%, #500a10 100%);">
                                 <i class="fab fa-whatsapp fa-2x text-warning"></i>
@@ -1015,56 +953,38 @@
 
 
 
-            <!-- Official Wedding Hashtag Box -->
-            <div class="wedding-hashtag-box my-4">
-                <div class="font-weight-bold text-muted small text-uppercase" style="letter-spacing: 1.5px;">
-                    <i class="fas fa-hashtag text-danger mr-1"></i> Official Wedding Hashtags • शादी के हैशटैग
-                </div>
-                <div class="d-flex flex-wrap justify-content-center align-items-center mt-2" style="gap: 15px;">
-                    <div>
-                        <span class="hashtag-tag-pill">#VikasWedsKanika</span>
-                        <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 py-1 font-weight-bold btn-copy-hashtag ml-1" data-hashtag="#VikasWedsKanika">
-                            <i class="far fa-copy mr-1"></i> Copy
-                        </button>
-                    </div>
-                    <div>
-                        <span class="hashtag-tag-pill" style="font-size: 19px; color: #b85d19;">#KanikaKiVikas</span>
-                        <button type="button" class="btn btn-sm btn-outline-warning text-dark rounded-pill px-3 py-1 font-weight-bold btn-copy-hashtag ml-1" data-hashtag="#KanikaKiVikas">
-                            <i class="far fa-copy mr-1"></i> Copy
-                        </button>
-                    </div>
-                </div>
-                <small class="text-muted d-block mt-2" style="font-size: 13px;">
-                    <i class="fab fa-instagram text-danger mr-1"></i> Tag your lovely photos, reels, and stories so Vikas &amp; Kanika can relive every blessed moment!
-                </small>
-            </div>
-
-            <!-- Ready-to-Share WhatsApp Status / Story Invitation Card -->
-            <div class="story-card-banner mt-4">
-                <div class="row align-items-center">
-                    <div class="col-md-3 text-center mb-3 mb-md-0">
-                        <div style="width: 75px; height: 75px; border-radius: 18px; background: #25d366; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 36px; box-shadow: 0 4px 12px rgba(37,211,102,0.35);">
-                            <i class="fab fa-whatsapp"></i>
+            <!-- Hashtags + WhatsApp Status Card -->
+            <div class="row align-items-stretch mt-2">
+                <div class="col-md-6 mb-3">
+                    <div class="wedding-hashtag-box h-100">
+                        <div class="font-weight-bold text-muted small text-uppercase" style="letter-spacing: 1.5px;">
+                            <i class="fas fa-hashtag text-danger mr-1"></i> Wedding Hashtags
                         </div>
+                        <div class="d-flex flex-wrap justify-content-center align-items-center mt-2" style="gap: 10px;">
+                            <button type="button" class="hashtag-tag-pill btn-copy-hashtag" data-hashtag="#VikasWedsKanika" title="Tap to copy">#VikasWedsKanika <i class="far fa-copy"></i></button>
+                            <button type="button" class="hashtag-tag-pill btn-copy-hashtag" data-hashtag="#KanikaKiVikas" title="Tap to copy">#KanikaKiVikas <i class="far fa-copy"></i></button>
+                        </div>
+                        <small class="text-muted d-block mt-2" style="font-size: 12.5px;">
+                            <i class="fab fa-instagram text-danger mr-1"></i> Tap to copy &bull; tag your photos, reels &amp; stories
+                        </small>
                     </div>
-                    <div class="col-md-5 text-center text-md-left mb-3 mb-md-0">
-                        <span class="badge badge-success px-3 py-1 font-weight-bold text-uppercase mb-1">
-                            WhatsApp Status &amp; Story Share
-                        </span>
-                        <h4 class="font-weight-bold text-dark mb-1">
-                            Share the Joy on WhatsApp Status &amp; Instagram!
-                        </h4>
-                        <p class="text-muted mb-0" style="font-size: 14px;">
-                            Invite friends &amp; family with one tap! Download or view the full wedding invitation card to post on your WhatsApp Status and stories.
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="story-card-banner h-100">
+                        <h5 class="font-weight-bold text-dark mb-1">
+                            <i class="fab fa-whatsapp text-success mr-1"></i> WhatsApp Status Card
+                        </h5>
+                        <p class="text-muted mb-3" style="font-size: 13.5px;">
+                            Post the invitation card on your WhatsApp Status or Instagram story.
                         </p>
-                    </div>
-                    <div class="col-md-4 text-center text-md-right">
-                        <a href="invitation-card.html" target="_blank" rel="noopener noreferrer" class="btn btn-warning rounded-pill px-4 py-2 font-weight-bold text-dark shadow-sm btn-block mb-2">
-                            <i class="fas fa-eye mr-1"></i> Open Status Card
-                        </a>
-                        <a href="img/invitation-card-full-preview.jpg" download="Vikas-and-Kanika-Wedding-Invitation-Card.jpg" class="btn btn-success rounded-pill px-4 py-2 font-weight-bold btn-block mb-2 shadow-sm text-white" style="font-size: 13.5px;">
-                            <i class="fas fa-image mr-1"></i> Save Image for WhatsApp Status
-                        </a>
+                        <div class="d-flex flex-wrap justify-content-center" style="gap: 8px;">
+                            <a href="invitation-card.html" target="_blank" rel="noopener noreferrer" class="btn btn-warning rounded-pill px-4 py-2 font-weight-bold text-dark shadow-sm">
+                                <i class="fas fa-eye mr-1"></i> Open Card
+                            </a>
+                            <a href="img/invitation-card-full-preview.jpg" download="Vikas-and-Kanika-Wedding-Invitation-Card.jpg" class="btn btn-success rounded-pill px-4 py-2 font-weight-bold shadow-sm text-white">
+                                <i class="fas fa-image mr-1"></i> Save Image
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1147,7 +1067,7 @@
     <script src="js/main.js"></script>
 
     <!-- Himachali & Vedic Wedding Custom Scripts -->
-    <script src="js/wedding-custom.js?v=2.6"></script>
+    <script src="js/wedding-custom.js?v=2.7"></script>
 </body>
 
 </html>

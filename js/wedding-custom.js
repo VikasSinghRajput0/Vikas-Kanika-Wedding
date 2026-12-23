@@ -110,6 +110,8 @@ function copyWeddingHashtag(tag) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     // -------------------------------------------------------------
     // 1. "Tera Mera Lagan" (तेरा मेरा लग्न) Audio Player
     // -------------------------------------------------------------
@@ -227,6 +229,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const elMinutes = document.getElementById("countMinutes");
     const elSeconds = document.getElementById("countSeconds");
     const elCountdownLabel = document.getElementById("countdownLabel");
+    const elSecondsBox = document.getElementById("countSecondsBox");
     let countdownTimer = null;
 
     function setCount(el, value) {
@@ -240,6 +243,13 @@ document.addEventListener("DOMContentLoaded", function () {
         setCount(elHours, Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
         setCount(elMinutes, Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)));
         setCount(elSeconds, Math.floor((diff % (1000 * 60)) / 1000));
+
+        // Small "tick" on the seconds box
+        if (elSecondsBox && !reduceMotion && diff > 0) {
+            elSecondsBox.classList.remove("tick");
+            void elSecondsBox.offsetWidth;
+            elSecondsBox.classList.add("tick");
+        }
 
         if (diff === 0) {
             if (elCountdownLabel) {
@@ -288,6 +298,14 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    // Gentle welcome petal shower, once per visit
+    try {
+        if (!reduceMotion && !sessionStorage.getItem("petalsShown")) {
+            sessionStorage.setItem("petalsShown", "1");
+            setTimeout(function () { triggerPetalShower(22); }, 1400);
+        }
+    } catch (err) { /* storage blocked: skip the welcome shower */ }
+
     // -------------------------------------------------------------
     // 5. Native Web Share / Share Website Buttons
     // -------------------------------------------------------------
@@ -326,8 +344,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const animTargets = document.querySelectorAll(
         '.compact-couple-card, .vedic-section-title, .ritual-card, ' +
         '.venue-card, .invitation-scroll-card, ' +
-        '.story-card-banner, .gallery-item, .host-family-card, ' +
-        '.direct-dates-strip, .countdown-container, .multi-select-box'
+        '.story-card-banner, .wedding-hashtag-box, .photo-drive-card, ' +
+        '.welcome-card, .venue-route-card'
     );
 
     animTargets.forEach((el, index) => {
@@ -336,7 +354,7 @@ document.addEventListener("DOMContentLoaded", function () {
         else if (index % 3 === 2) el.classList.add('delay-2');
     });
 
-    if ('IntersectionObserver' in window) {
+    if ('IntersectionObserver' in window && !reduceMotion) {
         const observer = new IntersectionObserver((entries, obs) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
