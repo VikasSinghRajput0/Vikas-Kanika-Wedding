@@ -30,7 +30,7 @@
 
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Great+Vibes&family=Marcellus&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Rozha+One&family=Yatra+One&display=swap" rel="stylesheet"> 
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet"> 
 
     <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous">
@@ -54,18 +54,15 @@
     </audio>
 
     <!-- Floating Music Bar (Compact, Manual Play, Dismissible) -->
-    <div class="floating-music-bar" id="floatingMusicBar" title="Click to Play / Pause 'Tera Mera Lagan'">
+    <div class="floating-music-bar" id="floatingMusicBar" title="Play / pause 'Tera Mera Lagan' (Himachali song)">
         <div class="music-disc-icon" id="musicDiscIcon">
             <i class="fas fa-compact-disc"></i>
         </div>
         <div class="music-info">
             <div class="d-flex align-items-center">
                 <span class="music-title">तेरा मेरा लग्न</span>
-                <span class="music-status-pill" id="musicStatusPill" style="background: rgba(229, 169, 59, 0.9);">Play Song 🎵</span>
+                
             </div>
-            <span class="music-subtitle">
-                <i class="fas fa-music text-warning mr-1"></i> Himachali Song • Raaz Jary
-            </span>
         </div>
         <button type="button" class="music-play-btn ml-1" id="btnMusicPlayToggle" aria-label="Toggle Play">
             <i class="fas fa-play" id="musicPlayBtnIcon"></i>
@@ -128,7 +125,7 @@
                 <div class="col-lg-7 text-lg-left text-center mb-5 mb-lg-0">
                     <div class="mb-3">
                         <span class="vivah-hero-pill">
-                            ⚜️ OFFICIAL WEDDING INVITATION • सादर विवाह निमंत्रण ⚜️
+                            सादर विवाह निमंत्रण • Wedding Invitation
                         </span>
                     </div>
                     
@@ -145,7 +142,7 @@
                                 <small class="direct-date-time">07:00 PM onwards</small>
                             </div>
                             <div class="col-4 direct-date-item main-wedding-day">
-                                <span class="direct-date-day">⭐ 02 FEB (TUE)</span>
+                                <span class="direct-date-day">02 FEB (TUE)</span>
                                 <strong class="direct-date-event">Jai Mala &amp; Pheras</strong>
                                 <small class="direct-date-time">Jai Mala 8 PM • Pheras 10 PM</small>
                             </div>
@@ -189,17 +186,11 @@
                     <!-- PDF, WhatsApp, Petals & Share Action Buttons -->
                     <div class="mt-4 pt-2 hero-cta-buttons">
                         <a href="Vikas-and-Kanika-Wedding-Invitation.pdf" download="Vikas-and-Kanika-Wedding-Invitation.pdf" class="btn btn-warning hero-btn hero-btn-pdf shadow text-dark">
-                            <i class="fas fa-file-pdf mr-2 text-danger"></i> Download Invitation (PDF)
+                            <i class="fas fa-file-pdf mr-2"></i> Download Invitation
                         </a>
                         <a href="https://wa.me/918219877037?text=Namaste%20%F0%9F%99%8F%20Hearty%20congratulations%20to%20Vikas%20%26%20Kanika%20on%20their%20wedding!" target="_blank" rel="noopener noreferrer" class="btn btn-royal-primary hero-btn hero-btn-wa">
-                            <i class="fab fa-whatsapp mr-2 text-success"></i> RSVP on WhatsApp
+                            <i class="fab fa-whatsapp mr-2"></i> RSVP on WhatsApp
                         </a>
-                        <button type="button" class="btn btn-petal-shower hero-btn hero-btn-petals btn-trigger-petals">
-                            <i class="fas fa-spa text-danger mr-2"></i> पुष्प वर्षा (Shower Petals)
-                        </button>
-                        <button type="button" class="btn btn-outline-light hero-btn hero-btn-share btn-share-wedding">
-                            <i class="fas fa-share-alt mr-2 text-warning"></i> Share Invitation
-                        </button>
                     </div>
 
                     <!-- Add to Calendar Quick Actions -->
@@ -209,8 +200,11 @@
                             <i class="fab fa-google text-primary"></i> Google Calendar
                         </a>
                         <a href="Vikas-and-Kanika-Wedding.ics" download="Vikas-and-Kanika-Wedding.ics" class="btn-cal-pill btn-cal-ics">
-                            <i class="fab fa-apple text-dark"></i> Apple / Outlook (.ics)
+                            <i class="fab fa-apple text-dark"></i> Apple / Outlook
                         </a>
+                        <button type="button" class="btn-cal-pill btn-cal-ics btn-share-wedding">
+                            <i class="fas fa-share-alt"></i> Share
+                        </button>
                     </div>
                 </div>
 
@@ -218,7 +212,7 @@
                 <div class="col-lg-5 text-center">
                     <div class="royal-card-showcase">
                         <div class="invitation-badge-top">
-                            <i class="fas fa-play-circle mr-1 text-warning"></i> Royal Video Invitation • 33s HD
+                            <i class="fas fa-play-circle mr-1 text-warning"></i> Video Invitation
                         </div>
                         <div class="video-container-frame" style="position: relative; border-radius: 18px; overflow: hidden; background: #1a0204; box-shadow: inset 0 0 15px rgba(0,0,0,0.8);">
                             <video id="heroWeddingVideo" playsinline preload="metadata" controls style="width: 100%; max-height: 460px; object-fit: cover; display: block; border-radius: 18px;" poster="img/video-poster.jpg">
@@ -228,7 +222,7 @@
                         </div>
                         <div class="p-2 text-center royal-card-showcase-actions mt-2">
                             <a href="vikas-kanika-wedding-mobile.mp4" download="Vikas-and-Kanika-Wedding-Invitation-Video.mp4" class="btn btn-sm btn-warning rounded-pill px-3 py-1 font-weight-bold text-dark shadow-sm mr-1">
-                                <i class="fas fa-download mr-1"></i> Save Video (HD)
+                                <i class="fas fa-download mr-1"></i> Save Video
                             </a>
                             <a href="invitation-card.html" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 font-weight-bold">
                                 <i class="fas fa-eye mr-1"></i> View Card Online
@@ -246,10 +240,10 @@
         <div class="quick-nav-pills-wrap" style="display: flex; flex-wrap: nowrap; gap: 8px; padding: 0 15px; width: max-content;">
             <a href="#patrika" class="quick-nav-item" style="white-space: nowrap; flex-shrink: 0;"><i class="fas fa-scroll text-warning"></i> निमंत्रण पत्र</a>
             <a href="#rituals" class="quick-nav-item" style="white-space: nowrap; flex-shrink: 0;"><i class="far fa-calendar-alt text-warning"></i> शुभ तिथियाँ</a>
-            <a href="#about" class="quick-nav-item" style="white-space: nowrap; flex-shrink: 0;"><i class="fas fa-heart text-danger"></i> वर-वधु एवं परिवार</a>
-            <a href="#venues" class="quick-nav-item" style="white-space: nowrap; flex-shrink: 0;"><i class="fas fa-map-marker-alt text-danger"></i> विवाह स्थल</a>
-            <a href="#welcome" class="quick-nav-item" style="white-space: nowrap; flex-shrink: 0;"><i class="fas fa-envelope-open-text text-primary"></i> सादर निमंत्रण</a>
-            <a href="#memories" class="quick-nav-item" style="white-space: nowrap; flex-shrink: 0;"><i class="fas fa-camera text-success"></i> फोटो ड्राइव</a>
+            <a href="#about" class="quick-nav-item" style="white-space: nowrap; flex-shrink: 0;"><i class="fas fa-heart text-warning"></i> वर-वधु एवं परिवार</a>
+            <a href="#venues" class="quick-nav-item" style="white-space: nowrap; flex-shrink: 0;"><i class="fas fa-map-marker-alt text-warning"></i> विवाह स्थल</a>
+            <a href="#welcome" class="quick-nav-item" style="white-space: nowrap; flex-shrink: 0;"><i class="fas fa-envelope-open-text text-warning"></i> सादर निमंत्रण</a>
+            <a href="#memories" class="quick-nav-item" style="white-space: nowrap; flex-shrink: 0;"><i class="fas fa-camera text-warning"></i> फोटो ड्राइव</a>
         </div>
     </nav>
 
@@ -261,7 +255,7 @@
                     <i class="fas fa-certificate"></i>
                 </div>
                 <span class="text-uppercase font-weight-bold d-block mb-1" style="letter-spacing: 2px; font-size: 13px; color: #ffd874 !important; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
-                    ॥ शुभ विवाह निमंत्रण पत्र • OFFICIAL WEDDING INVITATION ॥
+                    ॥ शुभ विवाह निमंत्रण ॥
                 </span>
                 <h2 class="font-secondary my-2" style="font-size: 2.3rem; color: #ffffff !important; text-shadow: 0 2px 8px rgba(0,0,0,0.9);">
                     Vikas <span style="color: #ffd874;">&amp;</span> Kanika
@@ -340,7 +334,7 @@
         <div class="container">
             <div class="vedic-section-title text-center mb-4">
                 <span class="section-subtitle">Auspicious Union • वर-वधु परिचय</span>
-                <h2 style="font-size: 2rem;">💍 The Happy Couple &amp; Families</h2>
+                <h2 style="font-size: 2rem;">The Happy Couple &amp; Families</h2>
                 <div class="traditional-divider">
                     <i class="fas fa-om"></i>
                 </div>
@@ -353,7 +347,7 @@
                         <div class="compact-person-box groom-side">
                             <div>
                                 <span class="badge badge-warning text-dark font-weight-bold text-uppercase px-2 py-1 mb-2" style="font-size: 11px;">
-                                    👑 वरपक्ष • The Groom
+                                    वरपक्ष • The Groom
                                 </span>
                                 <div class="compact-monogram groom-bg">
                                     <span>व</span>
@@ -387,7 +381,7 @@
                         <div class="compact-person-box bride-side">
                             <div>
                                 <span class="badge badge-warning text-dark font-weight-bold text-uppercase px-2 py-1 mb-2" style="font-size: 11px;">
-                                    🌸 वधुपक्ष • The Bride
+                                    वधुपक्ष • The Bride
                                 </span>
                                 <div class="compact-monogram bride-bg">
                                     <span>क</span>
@@ -419,7 +413,7 @@
         <div class="container py-4">
             <div class="vedic-section-title text-center">
                 <span class="section-subtitle">The Auspicious Itinerary</span>
-                <h2>📅 The Sacred Rituals &amp; Celebrations</h2>
+                <h2>The Sacred Rituals &amp; Celebrations</h2>
                 <div class="traditional-divider">
                     <i class="far fa-calendar-check"></i>
                 </div>
@@ -441,7 +435,7 @@
             <!-- Tab Selectors -->
             <div class="itinerary-nav-pills">
                 <button type="button" class="itinerary-pill active" data-target="tabGlance">
-                    <i class="fas fa-list-alt mr-1"></i> At A Glance (Unified)
+                    <i class="fas fa-list-alt mr-1"></i> All Events
                 </button>
                 <button type="button" class="itinerary-pill" data-target="tabBride">
                     <i class="fas fa-female mr-1"></i> Bride’s Side (वधुपक्ष)
@@ -718,7 +712,7 @@
         <div class="container py-4">
             <div class="vedic-section-title text-center">
                 <span class="section-subtitle">Locations &amp; Directions</span>
-                <h2>📍 Celebration Venues (शुभ स्थल)</h2>
+                <h2>Celebration Venues (शुभ स्थल)</h2>
                 <div class="traditional-divider">
                     <i class="fas fa-map-marked-alt"></i>
                 </div>
@@ -814,7 +808,7 @@
         <div class="container py-3">
             <div class="vedic-section-title text-center">
                 <span class="section-subtitle">Cherished Moments • हमारी शादी की यादें</span>
-                <h2>📸 Wedding Memories &amp; Photo Drive</h2>
+                <h2>Wedding Memories &amp; Photo Drive</h2>
                 <div class="traditional-divider">
                     <i class="fas fa-camera-retro"></i>
                 </div>
@@ -922,7 +916,7 @@
         <div class="container py-3">
             <div class="vedic-section-title text-center">
                 <span class="section-subtitle">Heartfelt Invitation • सादर निमंत्रण</span>
-                <h2>🌺 आपका हार्दिक स्वागत है • Be Our Gracious Guest</h2>
+                <h2>आपका हार्दिक स्वागत है • Be Our Gracious Guest</h2>
                 <div class="traditional-divider">
                     <i class="fas fa-hand-holding-heart"></i>
                 </div>
@@ -959,12 +953,6 @@
                             <small class="text-muted" style="font-size: 12.5px;">
                                 "आपकी गरिमामयी उपस्थिति और शुभाशीर्वाद ही हमारे लिए सबसे अनमोल उपहार है।"
                             </small>
-                        </div>
-
-                        <div class="mt-4 pt-2">
-                            <a href="Vikas-and-Kanika-Wedding-Invitation.pdf" download="Vikas-and-Kanika-Wedding-Invitation.pdf" class="btn btn-warning btn-block font-weight-bold rounded-pill py-3 text-dark shadow-sm">
-                                <i class="fas fa-file-pdf mr-2 text-danger"></i> Download Invitation Card (PDF)
-                            </a>
                         </div>
                     </div>
                 </div>
@@ -1007,13 +995,13 @@
                                 </span>
                                 <div class="wa-chips-grid">
                                     <a href="https://wa.me/918219877037?text=Namaste%20Vikas%20%F0%9F%99%8F%20We%20are%20delighted%20to%20attend%20the%20wedding%20with%20our%20family!%20%F0%9F%8E%89" target="_blank" rel="noopener noreferrer" class="wa-chip-btn">
-                                        <i class="fas fa-users text-success"></i> सपरिवार आ रहे हैं 🎉
+                                        <i class="fas fa-users text-success"></i> सपरिवार आ रहे हैं
                                     </a>
                                     <a href="https://wa.me/918219877037?text=Namaste%20Vikas%20%F0%9F%99%8F%20Heartiest%20congratulations%20and%20warm%20blessings%20to%20Vikas%20%26%20Kanika%20on%20their%20wedding!%20%F0%9F%92%90" target="_blank" rel="noopener noreferrer" class="wa-chip-btn">
-                                        <i class="fas fa-heart text-danger"></i> हार्दिक शुभकामनाएं 💐
+                                        <i class="fas fa-heart text-danger"></i> हार्दिक शुभकामनाएं
                                     </a>
                                     <a href="https://wa.me/918219877037?text=Namaste%20Vikas%20%F0%9F%99%8F%20Could%20you%20please%20guide%20us%20with%20the%20exact%20route%20or%20location%20to%20the%20wedding%20venue%3F%20%F0%9F%93%8D" target="_blank" rel="noopener noreferrer" class="wa-chip-btn">
-                                        <i class="fas fa-map-marked-alt text-primary"></i> रास्ते की जानकारी 📍
+                                        <i class="fas fa-map-marked-alt text-primary"></i> रास्ते की जानकारी
                                     </a>
                                 </div>
                             </div>
@@ -1077,9 +1065,6 @@
                         <a href="img/invitation-card-full-preview.jpg" download="Vikas-and-Kanika-Wedding-Invitation-Card.jpg" class="btn btn-success rounded-pill px-4 py-2 font-weight-bold btn-block mb-2 shadow-sm text-white" style="font-size: 13.5px;">
                             <i class="fas fa-image mr-1"></i> Save Image for WhatsApp Status
                         </a>
-                        <a href="Vikas-and-Kanika-Wedding-Invitation.pdf" download="Vikas-and-Kanika-Wedding-Invitation.pdf" class="btn btn-outline-dark rounded-pill px-4 py-2 font-weight-bold btn-block small" style="font-size: 12.5px;">
-                            <i class="fas fa-download mr-1 text-danger"></i> Download PDF
-                        </a>
                     </div>
                 </div>
             </div>
@@ -1100,7 +1085,7 @@
             <!-- With Best Compliments Box -->
             <div class="compliments-box">
                 <span class="text-warning text-uppercase font-weight-bold d-block mb-2" style="letter-spacing: 2px; font-size: 13px;">
-                    ✨ With Best Compliments From ✨
+                    With Best Compliments From
                 </span>
                 <div class="row text-center">
                     <div class="col-md-6 mb-2">
@@ -1129,7 +1114,7 @@
                 </div>
                 <div class="mt-3 d-flex flex-wrap justify-content-center" style="gap: 8px;">
                     <a href="Vikas-and-Kanika-Wedding-Invitation.pdf" download="Vikas-and-Kanika-Wedding-Invitation.pdf" class="btn btn-warning rounded-pill px-4 py-2 font-weight-bold text-dark shadow-sm">
-                        <i class="fas fa-file-pdf mr-1 text-danger"></i> Download Invitation Card (PDF)
+                        <i class="fas fa-file-pdf mr-1"></i> Download Invitation
                     </a>
                     <button type="button" class="btn btn-outline-warning rounded-pill px-4 py-2 font-weight-bold btn-trigger-petals">
                         <i class="fas fa-spa mr-1 text-danger"></i> पुष्प वर्षा (Shower Petals)

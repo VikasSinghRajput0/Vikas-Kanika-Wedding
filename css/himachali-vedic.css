@@ -3,7 +3,6 @@
    For Vikas & Kanika Wedding (Hamirpur, Himachal Pradesh)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Rozha+One&family=Yatra+One&family=Marcellus&family=Poppins:wght@300;400;500;600;700&display=swap');
 
 :root {
     /* Royal Vedic Himachali Palette */
@@ -41,7 +40,7 @@ body {
 
 .font-sanskrit,
 .shloka-text {
-    font-family: 'Rozha One', 'Yatra One', serif;
+    font-family: 'Rozha One', serif;
     letter-spacing: 0.5px;
 }
 
@@ -51,7 +50,7 @@ body {
 }
 
 .font-classic {
-    font-family: 'Marcellus', serif;
+    font-family: 'Cinzel', serif;
 }
 
 /* ==========================================================================
@@ -116,7 +115,7 @@ body {
     color: #ffd874;
     display: inline-block;
     filter: drop-shadow(0 0 10px rgba(255, 216, 116, 0.7));
-    font-family: 'Rozha One', 'Yatra One', serif;
+    font-family: 'Rozha One', serif;
     animation: pulse-gold 2.5s infinite alternate;
 }
 
@@ -379,7 +378,7 @@ body {
 
 .couple-names-title span {
     color: #ffc44d;
-    font-family: 'Great Vibes', cursive;
+    font-family: 'Cinzel', serif;
     font-size: 4.2rem;
     padding: 0 10px;
 }
@@ -987,7 +986,7 @@ body.mode-minimalist .himachali-hero {
 }
 
 body.mode-minimalist .couple-names-title {
-    font-family: 'Marcellus', 'Cinzel', serif;
+    font-family: 'Cinzel', serif;
     letter-spacing: 2px;
 }
 
@@ -1001,7 +1000,7 @@ body.mode-minimalist .couple-card-header::after {
 
 body.mode-minimalist .vedic-section-title h2 {
     color: #2f3542;
-    font-family: 'Marcellus', serif;
+    font-family: 'Cinzel', serif;
 }
 
 body.mode-minimalist .ritual-card {
@@ -1741,7 +1740,7 @@ body {
 }
 
 .dhaam-dish-hindi {
-    font-family: 'Rozha One', 'Yatra One', serif;
+    font-family: 'Rozha One', serif;
     font-size: 13.5px;
     color: #b85d19;
     font-weight: 600;
@@ -2140,7 +2139,7 @@ body {
     color: #2b0609;
     margin-bottom: 18px;
     text-align: center;
-    font-family: 'Rozha One', 'Yatra One', serif;
+    font-family: 'Rozha One', serif;
 }
 
 .lyrics-meaning {
@@ -2709,7 +2708,7 @@ body {
 }
 
 .compact-vivah-tag {
-    font-family: 'Great Vibes', cursive;
+    font-family: 'Cinzel', serif;
     color: #c69234;
     font-size: 26px;
     line-height: 1;
@@ -2785,7 +2784,7 @@ body {
 }
 
 .ribbon-shloka {
-    font-family: 'Rozha One', 'Yatra One', serif;
+    font-family: 'Rozha One', serif;
     color: #ffd874;
     font-weight: 600;
     letter-spacing: 1px;
@@ -3007,4 +3006,51 @@ body {
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
     animation: buttonSheen 5s infinite ease-in-out;
     pointer-events: none;
+}
+/* ==========================================================================
+   SIMPLIFIED LOOK
+   Two type families (Cinzel headings, Poppins text) + Rozha One for Hindi
+   display lines. Script-font sizes reset now that names use Cinzel.
+   ========================================================================== */
+.couple-names-title span {
+    font-size: 1em;
+    padding: 0 6px;
+}
+
+.compact-vivah-tag {
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.navbar-brand h1.font-secondary {
+    font-size: 1.7rem !important;
+    letter-spacing: 2px;
+}
+
+.navbar-brand h2.font-secondary {
+    font-size: 1.25rem !important;
+    letter-spacing: 1px;
+}
+
+/* Share pill is a <button>: match the calendar pills */
+button.btn-cal-pill {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Compact music pill: disc, song name, play, close */
+.floating-music-bar {
+    padding: 5px 10px 5px 6px;
+    gap: 8px;
+}
+
+.floating-music-bar .music-disc-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+}
+
+.floating-music-bar .music-title {
+    font-size: 12.5px;
 }
