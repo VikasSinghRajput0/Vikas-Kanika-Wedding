@@ -24,7 +24,8 @@
 }
 
 /* Base & Typography */
-html, body {
+html,
+body {
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
@@ -38,7 +39,8 @@ body {
     padding-bottom: 95px !important;
 }
 
-.font-sanskrit, .shloka-text {
+.font-sanskrit,
+.shloka-text {
     font-family: 'Rozha One', 'Yatra One', serif;
     letter-spacing: 0.5px;
 }
@@ -80,7 +82,8 @@ body {
     outline: none;
 }
 
-.theme-pill-btn.active, .theme-pill-btn:hover {
+.theme-pill-btn.active,
+.theme-pill-btn:hover {
     background: var(--turmeric-gold);
     color: var(--royal-maroon-dark);
     font-weight: 700;
@@ -95,7 +98,7 @@ body {
     text-align: center;
     border-bottom: 3px solid var(--turmeric-gold);
     position: relative;
-    box-shadow: inset 0 -10px 30px rgba(0,0,0,0.4);
+    box-shadow: inset 0 -10px 30px rgba(0, 0, 0, 0.4);
 }
 
 .vedic-hero-banner::before {
@@ -118,8 +121,15 @@ body {
 }
 
 @keyframes pulse-gold {
-    0% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255, 216, 116, 0.4)); }
-    100% { transform: scale(1.05); filter: drop-shadow(0 0 16px rgba(255, 216, 116, 0.8)); }
+    0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 6px rgba(255, 216, 116, 0.4));
+    }
+
+    100% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 16px rgba(255, 216, 116, 0.8));
+    }
 }
 
 .shloka-box {
@@ -195,12 +205,14 @@ body {
     transition: all 0.25s ease;
 }
 
-.navbar .nav-link:hover, .navbar .nav-link.active {
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
     color: #ffd874 !important;
     background: rgba(255, 255, 255, 0.05);
 }
 
-.navbar-brand h1, .navbar-brand h2 {
+.navbar-brand h1,
+.navbar-brand h2 {
     color: #ffffff;
 }
 
@@ -259,8 +271,13 @@ body {
 }
 
 @keyframes discSpin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 .music-info {
@@ -318,7 +335,7 @@ body {
 .audio-click-hint {
     font-size: 11px;
     color: #ffd874;
-    background: rgba(0,0,0,0.6);
+    background: rgba(0, 0, 0, 0.6);
     padding: 3px 10px;
     border-radius: 12px;
     margin-left: 6px;
@@ -371,23 +388,29 @@ body {
     .couple-names-title {
         font-size: 2.2rem;
     }
+
     .couple-names-title span {
         font-size: 2.6rem;
     }
+
     .vedic-hero-banner {
         padding: 25px 12px 20px;
     }
+
     .shloka-sanskrit {
         font-size: 17px;
     }
+
     .floating-music-bar {
         left: 12px;
         bottom: 15px;
         padding: 6px 12px 6px 8px;
     }
+
     .music-title {
         font-size: 12px;
     }
+
     .music-subtitle {
         font-size: 10px;
     }
@@ -460,7 +483,8 @@ body {
     margin-top: 10px;
 }
 
-.traditional-divider::before, .traditional-divider::after {
+.traditional-divider::before,
+.traditional-divider::after {
     content: "";
     height: 2px;
     width: 60px;
@@ -520,7 +544,7 @@ body {
     border: 4px solid var(--turmeric-gold);
     margin: 0 auto;
     object-fit: cover;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
     background: #fff8eb;
 }
 
@@ -552,7 +576,8 @@ body {
     transition: all 0.25s ease;
 }
 
-.itinerary-pill.active, .itinerary-pill:hover {
+.itinerary-pill.active,
+.itinerary-pill:hover {
     background: linear-gradient(135deg, var(--royal-maroon), var(--royal-crimson));
     color: #ffd874;
     border-color: var(--royal-maroon);
@@ -604,7 +629,7 @@ body {
     font-size: 24px;
     color: var(--royal-maroon);
     margin-bottom: 15px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
 }
 
 .ritual-card .ritual-badge {
@@ -728,7 +753,7 @@ body {
     border-radius: 12px;
     padding: 22px;
     border: 1px solid #f0debe;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
     height: 100%;
 }
 
@@ -828,14 +853,17 @@ body {
     .royal-footer {
         padding: 40px 14px 25px !important;
     }
+
     .royal-footer h2 {
         font-size: 1.55rem !important;
         line-height: 1.3 !important;
     }
+
     .compliments-box {
         padding: 16px 12px !important;
         margin: 18px auto !important;
     }
+
     .compliments-box h5 {
         font-size: 14.5px !important;
     }
@@ -885,7 +913,7 @@ body {
     letter-spacing: 1.5px;
     text-transform: uppercase;
     white-space: nowrap;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     z-index: 5;
 }
 
@@ -921,7 +949,7 @@ body {
     border-radius: 25px;
     padding: 8px 20px;
     font-size: 13px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -1055,7 +1083,7 @@ body.mode-minimalist .royal-footer {
     border-radius: 6px;
     overflow: hidden;
     border: 1px solid #e0d0b0;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
 .photo-preview-item img {
@@ -1087,10 +1115,12 @@ body.mode-minimalist .royal-footer {
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
         border-color: #ffd874;
     }
+
     50% {
         box-shadow: 0 0 22px rgba(255, 216, 116, 0.95);
         border-color: #ffffff;
     }
+
     100% {
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
         border-color: #ffd874;
@@ -1120,7 +1150,8 @@ body.mode-minimalist .royal-footer {
 /* ==========================================================================
    MOBILE & TABLET RESPONSIVENESS (PERFECT FIT ON ALL SCREENS)
    ========================================================================== */
-html, body {
+html,
+body {
     overflow-x: hidden !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -1132,32 +1163,39 @@ html, body {
         font-size: 24px;
         letter-spacing: 0.5px;
     }
+
     .couple-names-title {
         font-size: 2.1rem;
     }
+
     .couple-names-title span {
         font-size: 2.5rem;
     }
+
     .himachali-hero {
         min-height: auto;
         padding: 40px 15px 50px;
     }
+
     .hero-date-banner {
         font-size: 11.5px;
         letter-spacing: 1px;
         padding: 6px 14px;
     }
+
     .itinerary-selector-nav {
         overflow-x: auto;
         flex-wrap: nowrap;
         -webkit-overflow-scrolling: touch;
         padding-bottom: 8px;
     }
+
     .itinerary-pill {
         white-space: nowrap;
         font-size: 12px;
         padding: 6px 14px;
     }
+
     .royal-invitation-img {
         max-width: 90%;
         margin: 0 auto;
@@ -1165,32 +1203,39 @@ html, body {
 }
 
 @media (max-width: 576px) {
+
     /* Header & Invocation */
     .vedic-hero-banner {
         padding: 18px 10px 15px;
     }
+
     .om-symbol {
         font-size: 19px !important;
         line-height: 1.4;
         word-break: break-word;
     }
+
     .himachali-badge {
         font-size: 11px;
         padding: 3px 8px;
     }
+
     .theme-pill-btn {
         font-size: 10.5px;
         padding: 3px 8px;
         margin-top: 4px;
     }
+
     .shloka-box {
         padding: 12px 10px;
         margin: 10px auto;
     }
+
     .shloka-sanskrit {
         font-size: 14.5px !important;
         line-height: 1.5;
     }
+
     .shloka-meaning {
         font-size: 11.5px !important;
         line-height: 1.45;
@@ -1200,18 +1245,22 @@ html, body {
     .himachali-hero {
         padding: 30px 10px 40px !important;
     }
+
     .vivah-badge {
         font-size: 11px !important;
         padding: 4px 12px !important;
         letter-spacing: 1px !important;
     }
+
     .couple-names-title {
         font-size: 1.75rem !important;
         line-height: 1.2;
     }
+
     .couple-names-title span {
         font-size: 2.1rem !important;
     }
+
     .hero-subquote {
         font-size: 12.5px !important;
     }
@@ -1221,15 +1270,18 @@ html, body {
         padding: 10px 6px;
         margin-top: 15px;
     }
+
     .countdown-box {
         min-width: 62px !important;
         padding: 6px 4px !important;
         margin: 2px !important;
         border-radius: 8px;
     }
+
     .countdown-num {
         font-size: 22px !important;
     }
+
     .countdown-label {
         font-size: 9px !important;
         letter-spacing: 0.5px !important;
@@ -1245,6 +1297,7 @@ html, body {
         padding: 5px 10px !important;
         z-index: 1040 !important;
     }
+
     .back-to-top {
         bottom: 78px !important;
         right: 14px !important;
@@ -1253,12 +1306,14 @@ html, body {
         font-size: 16px !important;
         z-index: 1050 !important;
     }
+
     .music-disc-icon {
         width: 34px !important;
         height: 34px !important;
         font-size: 18px !important;
         margin-right: 8px !important;
     }
+
     .music-title {
         font-size: 11.5px !important;
         max-width: 130px;
@@ -1266,13 +1321,16 @@ html, body {
         overflow: hidden;
         text-overflow: ellipsis;
     }
+
     .music-status-pill {
         font-size: 9px !important;
         padding: 2px 6px !important;
     }
+
     .music-subtitle {
         display: none !important;
     }
+
     .music-play-btn {
         width: 28px !important;
         height: 28px !important;
@@ -1283,14 +1341,17 @@ html, body {
     .couple-card {
         margin-bottom: 20px;
     }
+
     .monogram-circle {
         width: 85px !important;
         height: 85px !important;
         font-size: 38px !important;
     }
+
     .couple-info-card {
         padding: 20px 12px !important;
     }
+
     .couple-person-title {
         font-size: 1.5rem !important;
     }
@@ -1299,6 +1360,7 @@ html, body {
     .ritual-card {
         padding: 14px 12px !important;
     }
+
     .ritual-time-badge {
         font-size: 11px !important;
         padding: 3px 8px !important;
@@ -1308,13 +1370,16 @@ html, body {
     .photo-drive-card {
         padding: 18px 12px !important;
     }
+
     .photo-preview-grid {
         grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)) !important;
     }
+
     .drive-steps-guide .col-4 {
         padding: 0 4px !important;
         font-size: 10.5px !important;
     }
+
     .step-circle {
         width: 20px !important;
         height: 20px !important;
@@ -1384,7 +1449,7 @@ html, body {
 
 .hero-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 
 .hero-btn-pdf {
@@ -1423,11 +1488,11 @@ html, body {
 .hero-btn-share {
     background: transparent;
     color: #ffffff !important;
-    border: 1.5px solid rgba(255,255,255,0.7);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
 }
 
 .hero-btn-share:hover {
-    background: rgba(255,255,255,0.15);
+    background: rgba(255, 255, 255, 0.15);
     border-color: #ffd874;
     color: #ffd874 !important;
 }
@@ -1444,18 +1509,22 @@ html, body {
         letter-spacing: 0.8px !important;
         padding: 4px 10px !important;
     }
+
     .hero-date-box {
         padding: 6px 12px !important;
     }
+
     .hero-date-box h4 {
         font-size: 13.5px !important;
         letter-spacing: 1px !important;
     }
+
     .hero-cta-buttons {
         flex-direction: column;
         width: 100%;
         gap: 10px;
     }
+
     .hero-btn,
     .hero-cta-buttons .btn {
         width: 100% !important;
@@ -1482,17 +1551,22 @@ html, body {
         line-height: 1.25 !important;
         padding: 0 5px;
     }
+
     .couple-romance-wrap {
         margin: 20px 0 !important;
         border-radius: 12px !important;
     }
+
     #coupleDisplayImg {
         max-width: 210px !important;
     }
-    #btnShowCrest, #btnShowRealPhoto {
+
+    #btnShowCrest,
+    #btnShowRealPhoto {
         font-size: 11px !important;
         padding: 4px 10px !important;
     }
+
     .navbar-brand h2 {
         font-size: 1.35rem !important;
     }
@@ -1521,7 +1595,7 @@ html, body {
     font-weight: 800;
     padding: 3px 32px;
     transform: rotate(35deg);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     z-index: 2;
 }
 
@@ -1531,7 +1605,7 @@ html, body {
     border-radius: 12px;
     display: inline-block;
     padding: 10px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
 }
 
 .upi-id-pill {
@@ -1584,28 +1658,30 @@ html, body {
     background: #ffffff;
     color: #1a73e8;
     border: 1.5px solid #dadce0;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
 }
+
 .btn-cal-google:hover {
     background: #f8fafd;
     border-color: #1a73e8;
     color: #1557b0;
     transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(26,115,232,0.18);
+    box-shadow: 0 4px 10px rgba(26, 115, 232, 0.18);
 }
 
 .btn-cal-ics {
     background: #ffffff;
     color: #7c141d;
     border: 1.5px solid #e8c68a;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
 }
+
 .btn-cal-ics:hover {
     background: #fff8ee;
     border-color: #c69234;
     color: #500a10;
     transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(198,146,52,0.2);
+    box-shadow: 0 4px 10px rgba(198, 146, 52, 0.2);
 }
 
 /* Himachali Traditional Dhaam Menu */
@@ -1686,7 +1762,7 @@ html, body {
     border: 2px solid #ecd5ab;
     border-radius: 16px;
     padding: 24px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
 }
 
 .winter-tip-badge {
@@ -1841,32 +1917,40 @@ html, body {
         flex-direction: column;
         gap: 8px;
     }
+
     .wa-chip-btn {
         width: 100%;
         justify-content: center;
         padding: 9px 14px;
         font-size: 13px;
     }
+
     .faq-header {
         padding: 12px 14px;
     }
+
     .faq-question {
         font-size: 13.5px;
         gap: 8px;
     }
+
     .faq-body {
         padding: 0 14px;
     }
+
     .faq-item.active .faq-body {
         padding: 12px 14px 14px;
     }
+
     .faq-answer {
         font-size: 13px;
         line-height: 1.6;
     }
+
     .story-card-banner {
         padding: 16px 12px;
     }
+
     .winter-attire-card {
         padding: 18px 14px;
     }
@@ -1902,7 +1986,7 @@ html, body {
     top: -40px;
     border-radius: 50% 0 50% 50%;
     opacity: 0.88;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
     animation: petalFall linear forwards;
 }
 
@@ -1923,10 +2007,12 @@ html, body {
         transform: translateY(0) rotate(0deg) scale(0.9);
         opacity: 0.95;
     }
+
     50% {
         transform: translateY(50vh) rotate(180deg) translateX(30px) scale(1.05);
         opacity: 0.85;
     }
+
     100% {
         transform: translateY(105vh) rotate(360deg) translateX(-30px) scale(0.8);
         opacity: 0;
@@ -1941,7 +2027,7 @@ html, body {
     font-weight: 700;
     padding: 8px 18px;
     border-radius: 25px;
-    box-shadow: 0 2px 8px rgba(198,146,52,0.18);
+    box-shadow: 0 2px 8px rgba(198, 146, 52, 0.18);
     transition: all 0.25s ease;
     display: inline-flex;
     align-items: center;
@@ -1953,7 +2039,7 @@ html, body {
     background: linear-gradient(135deg, #7c141d 0%, #500a10 100%);
     color: #ffd874 !important;
     transform: translateY(-2px);
-    box-shadow: 0 4px 14px rgba(124,20,29,0.3);
+    box-shadow: 0 4px 14px rgba(124, 20, 29, 0.3);
 }
 
 /* Floating Toast Notification */
@@ -1969,7 +2055,7 @@ html, body {
     border-radius: 30px;
     font-size: 14px;
     font-weight: 600;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     z-index: 9999999;
     display: flex;
     align-items: center;
@@ -1992,7 +2078,7 @@ html, body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.65);
+    background: rgba(0, 0, 0, 0.65);
     backdrop-filter: blur(4px);
     z-index: 999999;
     display: none !important;
@@ -2014,14 +2100,21 @@ html, body {
     max-height: 85vh;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
     animation: modalPopIn 0.3s ease;
     overflow: hidden;
 }
 
 @keyframes modalPopIn {
-    0% { transform: scale(0.9); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
+    0% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 
 .lyrics-modal-header {
@@ -2062,22 +2155,26 @@ html, body {
     .lyrics-modal-card {
         max-height: 90vh;
     }
+
     .lyrics-modal-header {
         padding: 12px 16px;
     }
+
     .lyrics-modal-body {
         padding: 16px 14px;
     }
+
     .lyrics-verse {
         font-size: 13.5px;
     }
+
     .lyrics-meaning {
         font-size: 11.5px;
     }
 }
 
 .btn-lyrics-pill {
-    background: rgba(255,255,255,0.18);
+    background: rgba(255, 255, 255, 0.18);
     border: 1px solid rgba(255, 216, 116, 0.4);
     color: #ffd874;
     font-size: 11.5px;
@@ -2103,7 +2200,7 @@ html, body {
     border-radius: 16px;
     padding: 20px;
     text-align: center;
-    box-shadow: 0 4px 12px rgba(198,146,52,0.1);
+    box-shadow: 0 4px 12px rgba(198, 146, 52, 0.1);
 }
 
 .hashtag-tag-pill {
@@ -2118,7 +2215,7 @@ html, body {
     padding: 6px 20px;
     border-radius: 30px;
     margin: 8px 0;
-    box-shadow: inset 0 0 10px rgba(198,146,52,0.1);
+    box-shadow: inset 0 0 10px rgba(198, 146, 52, 0.1);
 }
 
 @media (max-width: 576px) {
@@ -2127,6 +2224,7 @@ html, body {
         padding: 4px 12px !important;
         letter-spacing: 0.5px;
     }
+
     .wedding-hashtag-box {
         padding: 14px 10px;
     }
@@ -2139,7 +2237,7 @@ html, body {
     border-radius: 16px;
     padding: 20px 24px;
     margin-top: 24px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
 }
 
 .route-connector-line {
@@ -2156,16 +2254,19 @@ html, body {
         flex-direction: column;
         gap: 8px;
     }
+
     .route-point {
         width: 100%;
         max-width: 340px;
         text-align: center;
     }
+
     .route-dash {
         flex-direction: column;
         gap: 4px;
         padding: 4px 0;
     }
+
     .route-dash .fa-arrow-right {
         transform: rotate(90deg);
     }
@@ -2202,7 +2303,7 @@ html, body {
     border: 2px solid #c69234;
     border-radius: 16px;
     padding: 14px 10px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     margin: 20px 0;
 }
 
@@ -2239,7 +2340,7 @@ html, body {
 
 .direct-date-time {
     font-size: 11.5px;
-    color: rgba(255,255,255,0.75);
+    color: rgba(255, 255, 255, 0.75);
     margin-top: 2px;
     display: block;
 }
@@ -2247,7 +2348,7 @@ html, body {
 .direct-date-item.main-wedding-day {
     background: linear-gradient(135deg, rgba(124, 20, 29, 0.9) 0%, rgba(198, 146, 52, 0.85) 100%);
     border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(198,146,52,0.3);
+    box-shadow: 0 4px 12px rgba(198, 146, 52, 0.3);
     position: relative;
     border: 1px solid #ffd874;
 }
@@ -2288,7 +2389,7 @@ html, body {
     border-radius: 18px;
     padding: 35px 25px;
     position: relative;
-    box-shadow: 0 12px 36px rgba(0,0,0,0.5);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
     color: #ffffff !important;
 }
 
@@ -2307,7 +2408,7 @@ html, body {
     align-items: center;
     justify-content: center;
     font-size: 26px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     border: 2px solid #fff;
 }
 
@@ -2328,7 +2429,7 @@ html, body {
 
 .pillar-label {
     font-size: 11.5px;
-    color: rgba(255,255,255,0.7);
+    color: rgba(255, 255, 255, 0.7);
     text-transform: uppercase;
     font-weight: 600;
     letter-spacing: 0.5px;
@@ -2400,11 +2501,13 @@ html, body {
         padding: 10px 8px;
         margin: 16px 0;
     }
+
     .direct-dates-strip .row {
         display: flex;
         flex-direction: column;
         gap: 8px;
     }
+
     .direct-date-item {
         max-width: 100% !important;
         flex: 0 0 100% !important;
@@ -2418,30 +2521,36 @@ html, body {
         text-align: left !important;
         border-radius: 8px;
     }
+
     .direct-date-item:last-child {
         border-bottom: none !important;
     }
+
     .direct-date-day {
         font-size: 11px !important;
         margin-bottom: 0 !important;
         white-space: nowrap;
         min-width: 82px;
     }
+
     .direct-date-event {
         font-size: 13.5px !important;
         padding: 0 8px;
         text-align: center;
         flex: 1;
     }
+
     .direct-date-time {
         font-size: 11px !important;
         margin-top: 0 !important;
         white-space: nowrap;
         text-align: right;
     }
+
     .direct-date-item.main-wedding-day {
         border: 1px solid #ffd874 !important;
     }
+
     .invitation-scroll-card {
         padding: 24px 14px;
     }
@@ -2451,14 +2560,17 @@ html, body {
     .direct-date-item {
         padding: 8px 6px !important;
     }
+
     .direct-date-day {
         font-size: 10px !important;
         min-width: 72px;
     }
+
     .direct-date-event {
         font-size: 12px !important;
         padding: 0 4px;
     }
+
     .direct-date-time {
         font-size: 10px !important;
     }
@@ -2532,7 +2644,7 @@ html, body {
     font-family: 'Rozha One', 'Cinzel', serif;
     color: #ffd874;
     border: 2px solid #ffd874;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .compact-monogram.bride-bg {
@@ -2621,24 +2733,30 @@ html, body {
     .compact-couple-card {
         padding: 16px 12px;
     }
+
     .compact-person-box {
         padding: 14px 10px;
     }
+
     .compact-monogram {
         width: 52px;
         height: 52px;
         font-size: 20px;
         margin-bottom: 6px;
     }
+
     .compact-person-name {
         font-size: 18px;
     }
+
     .compact-parents-names {
         font-size: 14px;
     }
+
     .compact-center-knot {
         padding: 12px 0;
     }
+
     .compact-crest-img {
         width: 68px !important;
         height: 68px !important;
@@ -2655,7 +2773,7 @@ html, body {
     border-bottom: 2px solid #ffd874;
     color: #ffffff;
     font-size: 13px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     position: relative;
     z-index: 1030;
 }
@@ -2697,15 +2815,18 @@ html, body {
         padding-top: 6px !important;
         padding-bottom: 6px !important;
     }
+
     .ribbon-invocation {
         justify-content: center !important;
         text-align: center !important;
         width: 100% !important;
     }
+
     .ribbon-shloka {
         font-size: 11px !important;
         letter-spacing: 0.5px !important;
     }
+
     .compact-quote-ribbon {
         font-size: 12px !important;
         padding: 8px 10px !important;
@@ -2716,15 +2837,23 @@ html, body {
    ROYAL WEDDING ANIMATIONS SYSTEM (Scroll Reveal, Shimmer, Glow & Float)
    ============================================================== */
 @keyframes goldFoilShimmer {
-    0% { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
 }
 
 @keyframes diyaFlicker {
-    0%, 100% {
+
+    0%,
+    100% {
         filter: drop-shadow(0 0 3px rgba(255, 216, 116, 0.6)) drop-shadow(0 0 8px rgba(230, 106, 31, 0.4));
         transform: scale(1);
     }
+
     50% {
         filter: drop-shadow(0 0 7px rgba(255, 216, 116, 0.9)) drop-shadow(0 0 14px rgba(230, 106, 31, 0.65));
         transform: scale(1.05);
@@ -2732,10 +2861,13 @@ html, body {
 }
 
 @keyframes royalPulse {
-    0%, 100% {
+
+    0%,
+    100% {
         box-shadow: 0 4px 14px rgba(124, 20, 29, 0.25);
         transform: translateY(0);
     }
+
     50% {
         box-shadow: 0 8px 24px rgba(198, 146, 52, 0.45);
         transform: translateY(-2px);
@@ -2743,9 +2875,12 @@ html, body {
 }
 
 @keyframes gentleFloat {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-4px);
     }
@@ -2755,7 +2890,9 @@ html, body {
     0% {
         transform: translateX(-150%) skewX(-20deg);
     }
-    30%, 100% {
+
+    30%,
+    100% {
         transform: translateX(250%) skewX(-20deg);
     }
 }
@@ -2786,10 +2923,21 @@ html, body {
 }
 
 /* Stagger delays */
-.delay-1 { transition-delay: 0.12s; }
-.delay-2 { transition-delay: 0.24s; }
-.delay-3 { transition-delay: 0.36s; }
-.delay-4 { transition-delay: 0.48s; }
+.delay-1 {
+    transition-delay: 0.12s;
+}
+
+.delay-2 {
+    transition-delay: 0.24s;
+}
+
+.delay-3 {
+    transition-delay: 0.36s;
+}
+
+.delay-4 {
+    transition-delay: 0.48s;
+}
 
 /* Traditional divider and flame glow */
 .traditional-divider i,
