@@ -1,16 +1,11 @@
 /**
  * Vikas & Kanika Wedding - Custom Interactive Scripts
- * - "Tera Mera Lagan" (तेरा मेरा लग्न) Background Audio Player (Seamless Autoplay with Gesture Unlock)
- * - Dual Theme Switcher (Royal Vedic & Modern Minimalist)
- * - Live Countdown to Feb 01, 2027
- * - Add to Calendar Helper (.ics & Google Calendar)
- * - Interactive FAQ Accordion
- * - Wedding Photo Drive & Multi-Select Gallery Upload Helper
- * - Flower Petal Shower Animation (पुष्प वर्षा)
- * - Native Web Share API / Copy Link Toast
- * - Wedding Hashtag 1-Click Copy
- * - Song Lyrics Modal
- * - Offline Service Worker Registration
+ * - "Tera Mera Lagan" background audio (manual play only)
+ * - Live countdown to 01 Feb 2027
+ * - Itinerary tabs
+ * - Flower petal shower, Web Share / copy link, hashtag copy
+ * - Offline service worker registration
+ * - Scroll-reveal animations
  */
 
 // Global HTML Escaping Utility
@@ -130,7 +125,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (discIcon) discIcon.classList.add("playing");
             if (playBtnIcon) playBtnIcon.className = "fas fa-pause";
             if (statusPill) {
-                statusPill.innerText = "Playing 🎶";
+                statusPill.innerText = "Playing";
                 statusPill.style.background = "rgba(40, 167, 69, 0.75)";
             }
             if (musicBar) musicBar.classList.remove("pulse-glow");
@@ -138,7 +133,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (discIcon) discIcon.classList.remove("playing");
             if (playBtnIcon) playBtnIcon.className = "fas fa-play";
             if (statusPill) {
-                statusPill.innerText = "Tap to Play 🎵";
+                statusPill.innerText = "Play";
                 statusPill.style.background = "rgba(229, 169, 59, 0.85)";
             }
             if (musicBar) musicBar.classList.add("pulse-glow");
@@ -199,7 +194,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Toggle on floating music bar click
     if (musicBar) {
         musicBar.addEventListener("click", function (e) {
-            if (e.target.closest("#btnCloseMusicBar") || e.target.closest("#btnSongLyrics")) return;
+            if (e.target.closest("#btnCloseMusicBar")) return;
             e.preventDefault();
             toggleMusic();
         });
@@ -223,102 +218,42 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // -------------------------------------------------------------
-    // 2. Song Lyrics Modal
-    // -------------------------------------------------------------
-    const lyricsModal = document.getElementById("songLyricsModal");
-    const btnOpenLyrics = document.getElementById("btnSongLyrics");
-    const btnCloseLyrics = document.getElementById("btnCloseSongLyrics");
-
-    if (btnOpenLyrics && lyricsModal) {
-        btnOpenLyrics.addEventListener("click", function (e) {
-            e.stopPropagation();
-            lyricsModal.classList.add("show");
-        });
-    }
-
-    if (btnCloseLyrics && lyricsModal) {
-        btnCloseLyrics.addEventListener("click", function () {
-            lyricsModal.classList.remove("show");
-        });
-    }
-
-    if (lyricsModal) {
-        lyricsModal.addEventListener("click", function (e) {
-            if (e.target === lyricsModal) {
-                lyricsModal.classList.remove("show");
-            }
-        });
-    }
-
-    // -------------------------------------------------------------
-    // 3. Theme Switcher (Theme 1: Royal Vedic vs Theme 2: Minimalist)
-    // -------------------------------------------------------------
-    const btnVedic = document.getElementById("btnThemeVedic");
-    const btnMinimalist = document.getElementById("btnThemeMinimalist");
-
-    function setTheme(theme) {
-        if (theme === "minimalist") {
-            document.body.classList.add("mode-minimalist");
-            if (btnMinimalist) btnMinimalist.classList.add("active");
-            if (btnVedic) btnVedic.classList.remove("active");
-            localStorage.setItem("wedding_theme", "minimalist");
-        } else {
-            document.body.classList.remove("mode-minimalist");
-            if (btnVedic) btnVedic.classList.add("active");
-            if (btnMinimalist) btnMinimalist.classList.remove("active");
-            localStorage.setItem("wedding_theme", "vedic");
-        }
-    }
-
-    if (btnVedic) {
-        btnVedic.addEventListener("click", function () {
-            setTheme("vedic");
-        });
-    }
-
-    if (btnMinimalist) {
-        btnMinimalist.addEventListener("click", function () {
-            setTheme("minimalist");
-        });
-    }
-
-    const savedTheme = localStorage.getItem("wedding_theme");
-    if (savedTheme) {
-        setTheme(savedTheme);
-    }
-
-    // -------------------------------------------------------------
-    // 4. Live Countdown Timer (Target: 01 Feb 2027, 07:00 PM IST)
+    // 2. Live Countdown Timer (Target: 01 Feb 2027, 07:00 PM IST)
     // -------------------------------------------------------------
     const weddingDate = new Date("2027-02-01T19:00:00+05:30").getTime();
 
+    const elDays = document.getElementById("countDays");
+    const elHours = document.getElementById("countHours");
+    const elMinutes = document.getElementById("countMinutes");
+    const elSeconds = document.getElementById("countSeconds");
+    const elCountdownLabel = document.getElementById("countdownLabel");
+    let countdownTimer = null;
+
+    function setCount(el, value) {
+        if (el) el.innerText = String(value).padStart(2, '0');
+    }
+
     function updateCountdown() {
-        const now = new Date().getTime();
-        const diff = weddingDate - now;
+        const diff = Math.max(0, weddingDate - Date.now());
 
-        if (diff > 0) {
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+        setCount(elDays, Math.floor(diff / (1000 * 60 * 60 * 24)));
+        setCount(elHours, Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+        setCount(elMinutes, Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)));
+        setCount(elSeconds, Math.floor((diff % (1000 * 60)) / 1000));
 
-            const elDays = document.getElementById("countDays");
-            const elHours = document.getElementById("countHours");
-            const elMinutes = document.getElementById("countMinutes");
-            const elSeconds = document.getElementById("countSeconds");
-
-            if (elDays) elDays.innerText = String(days).padStart(2, '0');
-            if (elHours) elHours.innerText = String(hours).padStart(2, '0');
-            if (elMinutes) elMinutes.innerText = String(minutes).padStart(2, '0');
-            if (elSeconds) elSeconds.innerText = String(seconds).padStart(2, '0');
+        if (diff === 0) {
+            if (elCountdownLabel) {
+                elCountdownLabel.innerHTML = '<i class="fas fa-heart mr-1"></i> The celebrations have begun';
+            }
+            if (countdownTimer) clearInterval(countdownTimer);
         }
     }
 
     updateCountdown();
-    setInterval(updateCountdown, 1000);
+    countdownTimer = setInterval(updateCountdown, 1000);
 
     // -------------------------------------------------------------
-    // 5. Itinerary Tab Switching
+    // 3. Itinerary Tab Switching
     // -------------------------------------------------------------
     const itineraryPills = document.querySelectorAll(".itinerary-pill");
     const itineraryPanels = document.querySelectorAll(".itinerary-tab-panel");
@@ -342,7 +277,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // -------------------------------------------------------------
-    // 7. Flower Petal Shower Buttons
+    // 4. Flower Petal Shower Buttons
     // -------------------------------------------------------------
     const petalBtns = document.querySelectorAll(".btn-trigger-petals");
     petalBtns.forEach(btn => {
@@ -354,7 +289,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // -------------------------------------------------------------
-    // 8. Native Web Share / Share Website Buttons
+    // 5. Native Web Share / Share Website Buttons
     // -------------------------------------------------------------
     const shareBtns = document.querySelectorAll(".btn-share-wedding");
     shareBtns.forEach(btn => {
@@ -365,7 +300,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // -------------------------------------------------------------
-    // 9. Wedding Hashtag Copy Buttons
+    // 6. Wedding Hashtag Copy Buttons
     // -------------------------------------------------------------
     const hashtagBtns = document.querySelectorAll(".btn-copy-hashtag");
     hashtagBtns.forEach(btn => {
@@ -377,74 +312,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // -------------------------------------------------------------
-    // 10. Wedding Photo Drive Multi-Select Gallery Upload Helper
-    // -------------------------------------------------------------
-    const btnSelectPhotos = document.getElementById("btnSelectPhotos");
-    const guestPhotoPicker = document.getElementById("guestPhotoPicker");
-    const selectedPhotosContainer = document.getElementById("selectedPhotosContainer");
-    const selectedThumbnails = document.getElementById("selectedThumbnails");
-    const selectedCountBadge = document.getElementById("selectedCountBadge");
-    const btnClearSelection = document.getElementById("btnClearSelection");
-
-    if (btnSelectPhotos && guestPhotoPicker) {
-        btnSelectPhotos.addEventListener("click", function () {
-            guestPhotoPicker.click();
-        });
-    }
-
-    if (guestPhotoPicker) {
-        guestPhotoPicker.addEventListener("change", function (e) {
-            const files = Array.from(e.target.files || []);
-            if (files.length === 0) {
-                if (selectedPhotosContainer) selectedPhotosContainer.style.display = "none";
-                return;
-            }
-
-            if (selectedCountBadge) {
-                selectedCountBadge.innerText = `✨ ${files.length} Photo${files.length > 1 ? 's' : ''} Selected!`;
-            }
-            if (selectedPhotosContainer) {
-                selectedPhotosContainer.style.display = "block";
-            }
-            if (selectedThumbnails) {
-                selectedThumbnails.innerHTML = "";
-                files.slice(0, 12).forEach(function (file) {
-                    if (file.type.startsWith("image/")) {
-                        const reader = new FileReader();
-                        reader.onload = function (evt) {
-                            const item = document.createElement("div");
-                            item.className = "photo-preview-item";
-                            item.innerHTML = `<img src="${evt.target.result}" alt="${escapeHtml(file.name)}">`;
-                            selectedThumbnails.appendChild(item);
-                        };
-                        reader.readAsDataURL(file);
-                    } else {
-                        const item = document.createElement("div");
-                        item.className = "photo-preview-item d-flex align-items-center justify-content-center bg-light text-muted";
-                        item.innerHTML = `<i class="fas fa-video fa-lg text-primary"></i>`;
-                        selectedThumbnails.appendChild(item);
-                    }
-                });
-                if (files.length > 12) {
-                    const moreItem = document.createElement("div");
-                    moreItem.className = "photo-preview-item d-flex align-items-center justify-content-center bg-warning text-dark font-weight-bold";
-                    moreItem.innerText = `+${files.length - 12} more`;
-                    selectedThumbnails.appendChild(moreItem);
-                }
-            }
-        });
-    }
-
-    if (btnClearSelection && guestPhotoPicker) {
-        btnClearSelection.addEventListener("click", function () {
-            guestPhotoPicker.value = "";
-            if (selectedPhotosContainer) selectedPhotosContainer.style.display = "none";
-            if (selectedThumbnails) selectedThumbnails.innerHTML = "";
-        });
-    }
-
-    // -------------------------------------------------------------
-    // 11. Offline Service Worker Registration
+    // 7. Offline Service Worker Registration
     // -------------------------------------------------------------
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
@@ -453,7 +321,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // -------------------------------------------------------------
-    // 12. Rich Scroll-Reveal Animation Engine (IntersectionObserver)
+    // 8. Rich Scroll-Reveal Animation Engine (IntersectionObserver)
     // -------------------------------------------------------------
     const animTargets = document.querySelectorAll(
         '.compact-couple-card, .vedic-section-title, .ritual-card, ' +
