@@ -61,32 +61,6 @@ section > .container.py-3 {
     font-size: 1.15rem;
 }
 
-.wedding-hashtag-box,
-.story-card-banner {
-    padding: 18px;
-    margin: 0;
-}
-
-button.hashtag-tag-pill {
-    font-size: 17px;
-    padding: 6px 16px;
-    margin: 0;
-    cursor: pointer;
-    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-}
-
-button.hashtag-tag-pill:hover {
-    background: #fff8ee;
-    border-color: var(--gold-deep);
-    transform: translateY(-2px);
-}
-
-button.hashtag-tag-pill i {
-    font-size: 13px;
-    opacity: 0.55;
-    margin-left: 4px;
-}
-
 /* One compact photo card */
 .compact-drive-card {
     max-width: 920px;
@@ -95,8 +69,9 @@ button.hashtag-tag-pill i {
 .compact-drive-card .drive-qr-box {
     max-width: 190px;
     background: #fff;
-    border: 2px dashed var(--gold-deep);
+    border: 1px solid #ecd9b4;
     border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(124, 20, 29, 0.06);
 }
 
 .drive-steps-inline {
@@ -150,6 +125,209 @@ section.himachali-hero {
     section.himachali-hero {
         padding: 66px 12px 52px !important;
     }
+}
+
+/* --------------------------------------------------------------------------
+   1b. Card system: one surface, one icon, one chip, one button style
+   -------------------------------------------------------------------------- */
+:root {
+    --card-border: #efdfc2;
+    --card-shadow: 0 1px 2px rgba(60, 20, 10, 0.04), 0 10px 28px rgba(124, 20, 29, 0.07);
+    --card-shadow-hover: 0 2px 4px rgba(60, 20, 10, 0.05), 0 18px 40px rgba(124, 20, 29, 0.13);
+    --card-accent: linear-gradient(90deg, #c69234, #7c141d 55%, #c69234);
+    --ink: #3b0a0f;
+}
+
+/* Surface: white, hairline gold border, soft shadow, thin gold-maroon top line */
+.ritual-card,
+.venue-card,
+.photo-drive-card,
+.welcome-card,
+.compact-couple-card,
+.venue-route-card {
+    background: var(--card-accent) top / 100% 3px no-repeat, #fff !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--card-shadow);
+}
+
+.compact-person-box {
+    background: #fffcf6;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+}
+
+/* Main ceremonies: same card, warmer tint + gold ring */
+.ritual-card.highlight-ritual {
+    background: var(--card-accent) top / 100% 3px no-repeat, linear-gradient(180deg, #fffaf0, #fff) !important;
+    border-color: #e6c88e !important;
+}
+
+.ritual-card.highlight-ritual::before {
+    content: "Main Ceremony";
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #8a5a12;
+    background: #fff3d6;
+    border: 1px solid #ecd09a;
+    border-radius: 20px;
+    padding: 2px 10px;
+}
+
+/* Card titles: Cinzel, deep maroon */
+.ritual-card h4,
+.venue-card h3,
+.welcome-card h4,
+.photo-drive-card h4 {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    color: var(--ink) !important;
+    letter-spacing: 0.3px;
+}
+
+.ritual-card h4 { font-size: 1.12rem; }
+.venue-card h3 { font-size: 1.45rem; }
+.welcome-card h4,
+.photo-drive-card h4 { font-size: 1.25rem; }
+
+/* Icon medallion: maroon, gold icon, gold ring */
+.ritual-card .ritual-icon-bubble,
+.venue-icon-circle,
+.drive-icon-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #9e1b26, #5a0e15 75%);
+    border: 0;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #d9b36a, 0 6px 14px rgba(124, 20, 29, 0.22);
+    color: var(--gold);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.drive-icon-badge i,
+.venue-icon-circle i {
+    color: var(--gold) !important;
+    font-size: 18px !important;
+}
+
+/* Chips: day, time, side labels */
+.ritual-card .ritual-badge {
+    background: #7c141d;
+    color: #ffe3a3;
+    border-radius: 20px;
+}
+
+.ritual-time-badge {
+    background: #fff8ea;
+    border: 1px solid #efd9ac;
+    color: #7a4a0c;
+    border-radius: 20px;
+    font-size: 12.5px;
+    padding: 3px 12px;
+}
+
+.venue-card .badge,
+.compact-person-box .badge,
+.venue-route-card .badge {
+    background: #fff3d6 !important;
+    color: #7a4a0c !important;
+    border: 1px solid #ecd09a;
+    border-radius: 20px;
+    font-size: 10.5px !important;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    padding: 4px 12px !important;
+}
+
+/* Location line: quiet footer row instead of a filled box */
+.ritual-location-tag {
+    background: none;
+    border-top: 1px solid #f3e7cf;
+    border-radius: 0;
+    padding: 10px 0 0;
+    margin-top: 14px;
+    color: #6b5444;
+}
+
+/* Buttons inside cards: maroon outline, fills on hover */
+.venue-card .btn-outline-danger,
+.welcome-card .btn-outline-dark {
+    color: #7c141d;
+    border: 1.5px solid #7c141d;
+    background: transparent;
+}
+
+.venue-card .btn-outline-danger:hover,
+.welcome-card .btn-outline-dark:hover {
+    background: #7c141d;
+    border-color: #7c141d;
+    color: var(--gold);
+}
+
+/* WhatsApp quick chips: cream + gold instead of green */
+.wa-chip-btn {
+    background: #fffaf0;
+    border: 1px solid #ecd09a;
+    color: #5a0e15;
+    box-shadow: none;
+}
+
+.wa-chip-btn:hover {
+    background: #7c141d;
+    border-color: #7c141d;
+    color: var(--gold);
+}
+
+.wa-chip-btn:hover i {
+    color: var(--gold) !important;
+}
+
+/* Route strip */
+.route-point {
+    background: #fffaf0;
+    border: 1px solid #ecd09a;
+}
+
+/* Invitation pillars (dark card): consistent gold */
+.pillar-box {
+    border-radius: 14px !important;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.pillar-box:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 216, 116, 0.12) !important;
+}
+
+@media (max-width: 767px) {
+    .ritual-card.highlight-ritual::before {
+        top: 14px;
+        right: 14px;
+    }
+
+    .venue-card h3 { font-size: 1.25rem; }
+}
+
+/* Couple card already gets the shared top line */
+.compact-couple-card::before {
+    display: none;
+}
+
+/* Couple centre date: maroon, not bright red */
+.compact-center-knot .badge-danger {
+    background: #7c141d !important;
+    color: #ffe3a3 !important;
+    border-radius: 20px;
+    letter-spacing: 1.5px;
 }
 
 /* Phones: events become a swipe row (next card peeks in) */
@@ -430,20 +608,16 @@ section.himachali-hero::before {
 .venue-card,
 .photo-drive-card,
 .welcome-card,
-.compact-person-box,
-.wedding-hashtag-box,
-.story-card-banner {
+.compact-person-box {
     transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
 .venue-card:hover,
 .photo-drive-card:hover,
 .welcome-card:hover,
-.compact-person-box:hover,
-.wedding-hashtag-box:hover,
-.story-card-banner:hover {
+.compact-person-box:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 32px rgba(124, 20, 29, 0.14);
+    box-shadow: var(--card-shadow-hover);
 }
 
 .ritual-card::after {
@@ -461,10 +635,6 @@ section.himachali-hero::before {
 
 .ritual-card:hover::after {
     left: 130%;
-}
-
-.ritual-card.highlight-ritual {
-    animation: goldGlow 3.5s ease-in-out infinite;
 }
 
 @keyframes goldGlow {

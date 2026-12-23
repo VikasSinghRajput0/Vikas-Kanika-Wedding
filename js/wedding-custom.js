@@ -3,7 +3,7 @@
  * - "Tera Mera Lagan" background audio (manual play only)
  * - Live countdown to 01 Feb 2027
  * - Itinerary tabs
- * - Flower petal shower, Web Share / copy link, hashtag copy
+ * - Flower petal shower, Web Share / copy link
  * - Offline service worker registration
  * - Scroll-reveal animations
  */
@@ -92,20 +92,6 @@ function shareWeddingWebsite() {
         } else {
             prompt("Copy wedding website link:", shareUrl);
         }
-    }
-}
-
-// Copy Hashtag Helper
-function copyWeddingHashtag(tag) {
-    tag = tag || "#VikasWedsKanika";
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(tag).then(() => {
-            showWeddingToast(`Hashtag ${tag} copied to clipboard!`, "🏷️");
-        }).catch(() => {
-            showWeddingToast(`Tag: ${tag}`, "✨");
-        });
-    } else {
-        showWeddingToast(`Tag: ${tag}`, "✨");
     }
 }
 
@@ -318,19 +304,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // -------------------------------------------------------------
-    // 6. Wedding Hashtag Copy Buttons
-    // -------------------------------------------------------------
-    const hashtagBtns = document.querySelectorAll(".btn-copy-hashtag");
-    hashtagBtns.forEach(btn => {
-        btn.addEventListener("click", function (e) {
-            e.preventDefault();
-            const tag = this.getAttribute("data-hashtag") || "#VikasWedsKanika";
-            copyWeddingHashtag(tag);
-        });
-    });
-
-    // -------------------------------------------------------------
-    // 7. Offline Service Worker Registration
+    // 6. Offline Service Worker Registration
     // -------------------------------------------------------------
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
@@ -339,12 +313,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // -------------------------------------------------------------
-    // 8. Rich Scroll-Reveal Animation Engine (IntersectionObserver)
+    // 7. Rich Scroll-Reveal Animation Engine (IntersectionObserver)
     // -------------------------------------------------------------
     const animTargets = document.querySelectorAll(
         '.compact-couple-card, .vedic-section-title, .ritual-card, ' +
         '.venue-card, .invitation-scroll-card, ' +
-        '.story-card-banner, .wedding-hashtag-box, .photo-drive-card, ' +
+        '.photo-drive-card, ' +
         '.welcome-card, .venue-route-card'
     );
 
