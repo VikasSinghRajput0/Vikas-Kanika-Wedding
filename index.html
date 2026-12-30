@@ -48,26 +48,61 @@
     <link href="css/himachali-vedic.css?v=2.8" rel="stylesheet">
 
     <!-- Compact layout, wedding decor & animations -->
-    <link href="css/wedding-enhance.css?v=2.8" rel="stylesheet">
+    <link href="css/wedding-enhance.css?v=3.0" rel="stylesheet">
+
+    <!-- Welcome screen: shown only when JavaScript runs; removed if the script fails to load -->
+    <script>
+        document.documentElement.classList.add("gate-on");
+        window.addEventListener("load", function () {
+            if (!window.weddingGateReady) document.documentElement.classList.remove("gate-on");
+        });
+    </script>
 </head>
 
 <body data-spy="scroll" data-target=".navbar" data-offset="75">
 
+    <!-- Welcome Screen: asks the guest to open the invitation with the song -->
+    <div class="invite-gate" id="inviteGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" aria-describedby="gateDesc">
+        <div class="gate-door gate-door-left" aria-hidden="true"></div>
+        <div class="gate-door gate-door-right" aria-hidden="true"></div>
+        <div class="hero-toran gate-toran" aria-hidden="true"></div>
+        <div class="gate-content">
+            <div class="gate-frame">
+                <img src="img/ref-ganesha.webp" alt="" class="gate-ganesha" width="640" height="614">
+                <p class="gate-shloka">॥ श्री गणेशाय नमः ॥</p>
+                <p class="gate-kicker"><span lang="hi">शुभ विवाह</span> &nbsp;•&nbsp; Wedding Invitation</p>
+                <h1 class="gate-names" id="gateTitle">Vikas <span>&amp;</span> Kanika</h1>
+                <p class="gate-date" id="gateDesc">01 – 03 February 2027 <small>Hamirpur, Himachal Pradesh</small></p>
+                <div class="gate-divider" aria-hidden="true"><span></span><i class="fas fa-om"></i><span></span></div>
+                <p class="gate-invite-line">You and your family are warmly invited</p>
+                <button type="button" class="gate-btn-music" id="gateOpenMusic">
+                    <span class="gate-btn-icon"><i class="fas fa-music"></i></span>
+                    <span class="gate-btn-text">
+                        <strong>Open Invitation</strong>
+                        <small>with song &ldquo;Lagan Banure Malke&rdquo;</small>
+                    </span>
+                </button>
+                <button type="button" class="gate-btn-silent" id="gateOpenSilent">Open without music</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Background Audio: Plays ONLY on Explicit User Click / Tap -->
     <audio id="weddingAudio" loop playsinline webkit-playsinline preload="none">
-        <source src="audio/tera-mera-lagan.mp3" type="audio/mpeg">
+        <source src="audio/lagan-banure-balke.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Floating Music Bar (Compact, Manual Play, Dismissible) -->
-    <div class="floating-music-bar" id="floatingMusicBar" title="Play / pause 'Tera Mera Lagan' (Himachali song)">
+    <div class="floating-music-bar" id="floatingMusicBar" title="Play / pause 'Lagan Banure Malke' (Pahari song)">
         <div class="music-disc-icon" id="musicDiscIcon">
             <i class="fas fa-compact-disc"></i>
         </div>
         <div class="music-info">
-            <div class="d-flex align-items-center">
-                <span class="music-title">तेरा मेरा लग्न</span>
-                
-            </div>
+            <span class="music-title">Lagan Banure Malke</span>
+            <span class="music-state" id="musicState">
+                <span class="music-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span id="musicStateText">Tap to play</span>
+            </span>
         </div>
         <button type="button" class="music-play-btn ml-1" id="btnMusicPlayToggle" aria-label="Toggle Play">
             <i class="fas fa-play" id="musicPlayBtnIcon"></i>
@@ -327,7 +362,7 @@
                         </div>
                         <div class="col-md-4 mb-2 text-center">
                             <small class="text-warning text-uppercase font-weight-bold" style="letter-spacing: 1px;">R.S.V.P. / सम्पर्क</small>
-                            <div class="text-white font-weight-bold">विकास कुमार</div>
+                            <div class="text-white font-weight-bold">विकास</div>
                             <a href="https://wa.me/918219877037" target="_blank" rel="noopener noreferrer" class="text-warning font-weight-bold" style="font-size: 14px;"><i class="fab fa-whatsapp mr-1"></i>WhatsApp</a>
                         </div>
                     </div>
@@ -911,7 +946,7 @@
                                 गाँव पहुँचने, रास्ते की जानकारी, शादी के समय या किसी भी सहायता के लिए आप कभी भी सीधे विकास से संपर्क कर सकते हैं:
                             </p>
 
-                            <p class="font-weight-bold text-dark mb-4">Vikas Kumar • Hamirpur (H.P.)</p>
+                            <p class="font-weight-bold text-dark mb-4">Vikas • Hamirpur (H.P.)</p>
                         </div>
 
                         <div>
@@ -1031,7 +1066,7 @@
     <script src="js/main.js"></script>
 
     <!-- Himachali & Vedic Wedding Custom Scripts -->
-    <script src="js/wedding-custom.js?v=2.8"></script>
+    <script src="js/wedding-custom.js?v=3.0"></script>
 </body>
 
 </html>

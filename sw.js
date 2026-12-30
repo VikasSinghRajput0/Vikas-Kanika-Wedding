@@ -3,17 +3,18 @@
  * Ensures guests can access schedules, venues, and contacts even with spotty connectivity.
  */
 
-const CACHE_NAME = 'vikas-kanika-wedding-v8';
+const CACHE_NAME = 'vikas-kanika-wedding-v10';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './invitation-card.html',
   './css/style.css?v=2.8',
   './css/himachali-vedic.css?v=2.8',
-  './css/wedding-enhance.css?v=2.8',
+  './css/wedding-enhance.css?v=3.0',
   './js/main.js',
-  './js/wedding-custom.js?v=2.8',
+  './js/wedding-custom.js?v=3.0',
   './img/icon-192.png',
+  './img/ref-ganesha.webp',
   './img/video-poster.jpg',
   './img/invitation-card-full-preview.jpg',
   './img/favicon.ico',

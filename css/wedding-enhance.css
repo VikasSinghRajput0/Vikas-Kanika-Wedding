@@ -720,6 +720,407 @@ section.himachali-hero::before {
 }
 
 /* --------------------------------------------------------------------------
+   13. Welcome screen: temple-arch card on two maroon doors.
+       "Open Invitation" starts the song, the doors part and petals fall.
+       Only shown when <html> has .gate-on (set by a tiny script in <head>).
+   -------------------------------------------------------------------------- */
+.invite-gate {
+    display: none;
+}
+
+html.gate-on .invite-gate {
+    display: flex;
+}
+
+html.gate-on body {
+    overflow: hidden;
+}
+
+/* The hero waits behind the doors, then plays its entrance as they open */
+html.gate-on:not(.gate-revealing) .hero-enter > *,
+html.gate-on:not(.gate-revealing) .hero-enter-right {
+    animation-play-state: paused;
+}
+
+.invite-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 18px 28px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.invite-gate.is-opening {
+    pointer-events: none;
+}
+
+.gate-door {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 50.5%;
+    z-index: 0;
+    background-color: #3a060b;
+    background-image:
+        radial-gradient(rgba(255, 216, 116, 0.08) 1px, transparent 1.6px),
+        radial-gradient(ellipse at var(--door-glow, 100%) 45%, #7c141d 0%, #46080d 48%, #1c0205 100%);
+    background-size: 22px 22px, 100% 100%;
+    transition: transform 1.2s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.gate-door-left {
+    left: 0;
+    --door-glow: 100%;
+}
+
+.gate-door-right {
+    right: 0;
+    --door-glow: 0%;
+}
+
+/* Double gold seam where the doors meet */
+.gate-door::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    border-left: 1px solid rgba(255, 216, 116, 0.7);
+    border-right: 1px solid rgba(255, 216, 116, 0.35);
+}
+
+.gate-door-left::after { right: 0; }
+.gate-door-right::after { left: 0; transform: scaleX(-1); }
+
+.invite-gate.is-opening .gate-door-left  { transform: translateX(-101%); }
+.invite-gate.is-opening .gate-door-right { transform: translateX(101%); }
+
+.gate-toran.hero-toran {
+    position: fixed;
+    z-index: 2;
+    transition: transform 0.6s ease-in, opacity 0.6s ease-in;
+}
+
+.invite-gate.is-opening .gate-toran {
+    opacity: 0;
+    transform: translateY(-100%);
+}
+
+.gate-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 430px;
+    margin: auto;
+    animation: gateCardIn 1s var(--ease-out) both;
+}
+
+.invite-gate.is-opening .gate-content {
+    animation: gateCardOut 0.5s ease forwards;
+}
+
+@keyframes gateCardOut {
+    to { opacity: 0; transform: scale(1.06); }
+}
+
+@keyframes gateCardIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Temple-arch (mandap) frame with a second hairline outside it */
+.gate-frame {
+    position: relative;
+    text-align: center;
+    padding: 30px 26px 24px;
+    border: 1.5px solid rgba(255, 216, 116, 0.75);
+    border-radius: 215px 215px 20px 20px;
+    outline: 1px solid rgba(255, 216, 116, 0.28);
+    outline-offset: 7px;
+    background: radial-gradient(ellipse at 50% 0%, #4d0a11 0%, #2a0408 60%, #1f0306 100%);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(255, 216, 116, 0.06);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+}
+
+.gate-ganesha {
+    display: block;
+    width: 112px;
+    height: auto;
+    margin: 0 auto 6px;
+    filter: drop-shadow(0 0 18px rgba(255, 196, 77, 0.45));
+    animation: gateFloat 5s ease-in-out infinite;
+}
+
+@keyframes gateFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+}
+
+.gate-shloka {
+    font-family: 'Rozha One', serif;
+    font-size: 17px;
+    color: var(--gold);
+    margin: 0 0 10px;
+    letter-spacing: 0.5px;
+}
+
+.gate-kicker {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255, 231, 163, 0.75);
+    margin: 0;
+}
+
+/* Letter-spacing breaks Devanagari letters apart */
+.gate-kicker span {
+    letter-spacing: 0;
+    font-size: 12.5px;
+}
+
+.gate-names {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 9vw, 2.9rem);
+    line-height: 1.1;
+    color: #fff;
+    margin: 8px 0 8px;
+    letter-spacing: 1px;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.6);
+}
+
+/* Names stacked: Vikas / & / Kanika */
+.gate-names span {
+    display: block;
+    color: var(--gold);
+    font-family: 'Rozha One', serif;
+    font-weight: 400;
+    font-size: 0.62em;
+    line-height: 1.2;
+}
+
+.gate-date {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    margin: 0;
+}
+
+.gate-date small {
+    display: block;
+    margin-top: 4px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: rgba(247, 238, 217, 0.8);
+}
+
+.gate-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 16px auto 12px;
+    max-width: 240px;
+    color: var(--gold);
+    font-size: 15px;
+}
+
+.gate-divider span {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 216, 116, 0.8));
+}
+
+.gate-divider span:last-child {
+    background: linear-gradient(90deg, rgba(255, 216, 116, 0.8), transparent);
+}
+
+.gate-invite-line {
+    font-family: 'Poppins', sans-serif;
+    font-style: italic;
+    font-size: 14px;
+    color: #f7eed9;
+    margin: 0 0 18px;
+}
+
+.gate-btn-music {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    padding: 10px 22px 10px 10px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffefc2 0%, var(--gold) 45%, var(--gold-deep) 100%);
+    color: #3a060b;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: gateRing 2.2s ease-out infinite;
+}
+
+.gate-btn-music:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+}
+
+.gate-btn-music:active {
+    transform: scale(0.98);
+}
+
+@keyframes gateRing {
+    0%   { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(255, 216, 116, 0.55); }
+    70%  { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 0 16px rgba(255, 216, 116, 0); }
+    100% { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(255, 216, 116, 0); }
+}
+
+.gate-btn-icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #4a0a10;
+    color: var(--gold);
+    font-size: 17px;
+}
+
+.gate-btn-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.gate-btn-text strong {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.gate-btn-text small {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.85;
+}
+
+.gate-btn-silent {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 6px 12px;
+    border: none;
+    background: transparent;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 216, 116, 0.5);
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.gate-btn-silent:hover {
+    color: #fff;
+}
+
+@media (max-height: 640px) {
+    .gate-ganesha { width: 84px; }
+    .gate-frame { padding-top: 22px; }
+    .gate-divider { margin: 12px auto 10px; }
+}
+
+/* --------------------------------------------------------------------------
+   14. Music pill: song name, live state and a small equaliser while playing
+   -------------------------------------------------------------------------- */
+.floating-music-bar .music-info {
+    min-width: 0;
+}
+
+.music-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: rgba(247, 238, 217, 0.8);
+    white-space: nowrap;
+}
+
+.music-eq {
+    display: none;
+    align-items: flex-end;
+    gap: 2px;
+    height: 10px;
+}
+
+.floating-music-bar.is-playing .music-eq {
+    display: inline-flex;
+}
+
+.music-eq i {
+    display: block;
+    width: 2px;
+    height: 100%;
+    border-radius: 1px;
+    background: var(--gold);
+    transform-origin: bottom;
+    animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+.music-eq i:nth-child(2) { animation-delay: -0.3s; }
+.music-eq i:nth-child(3) { animation-delay: -0.6s; }
+.music-eq i:nth-child(4) { animation-delay: -0.15s; }
+
+@keyframes eqBounce {
+    0%, 100% { transform: scaleY(0.3); }
+    50%      { transform: scaleY(1); }
+}
+
+.floating-music-bar.is-playing .music-state {
+    color: var(--gold-light);
+}
+
+/* --------------------------------------------------------------------------
+   15. Finishing touches
+   -------------------------------------------------------------------------- */
+/* In-page links stop below the sticky menu instead of under it */
+html {
+    scroll-padding-top: 80px;
+}
+
+::selection {
+    background: #7c141d;
+    color: var(--gold);
+}
+
+/* Clear, on-brand keyboard focus */
+a:focus-visible,
+button:focus-visible,
+.floating-music-bar:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px rgba(124, 20, 29, 0.55);
+}
+
+/* --------------------------------------------------------------------------
    Reduced motion: keep the decor, drop the movement
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -734,5 +1135,16 @@ section.himachali-hero::before {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+}
+
+/* Phones: room for the full song name in the music pill */
+@media (max-width: 767px) {
+    .floating-music-bar {
+        max-width: 290px !important;
+    }
+
+    .floating-music-bar .music-title {
+        max-width: 160px !important;
     }
 }

@@ -1,6 +1,7 @@
 /**
  * Vikas & Kanika Wedding - Custom Interactive Scripts
- * - "Tera Mera Lagan" background audio (manual play only)
+ * - Welcome screen that asks the guest to open the invitation with the song
+ * - "Lagan Banure Malke" background audio (plays only after the guest taps)
  * - Live countdown to 01 Feb 2027
  * - Itinerary tabs
  * - Flower petal shower, Web Share / copy link
@@ -99,32 +100,23 @@ document.addEventListener("DOMContentLoaded", function () {
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // -------------------------------------------------------------
-    // 1. "Tera Mera Lagan" (तेरा मेरा लग्न) Audio Player
+    // 1. "Lagan Banure Malke" Audio Player
     // -------------------------------------------------------------
     const weddingAudio = document.getElementById("weddingAudio");
     const musicBar = document.getElementById("floatingMusicBar");
     const discIcon = document.getElementById("musicDiscIcon");
     const playBtnIcon = document.getElementById("musicPlayBtnIcon");
     const playToggleBtn = document.getElementById("btnMusicPlayToggle");
-    const statusPill = document.getElementById("musicStatusPill");
+    const stateText = document.getElementById("musicStateText");
 
     function updateAudioUI(playing) {
-        if (playing) {
-            if (discIcon) discIcon.classList.add("playing");
-            if (playBtnIcon) playBtnIcon.className = "fas fa-pause";
-            if (statusPill) {
-                statusPill.innerText = "Playing";
-                statusPill.style.background = "rgba(40, 167, 69, 0.75)";
-            }
-            if (musicBar) musicBar.classList.remove("pulse-glow");
-        } else {
-            if (discIcon) discIcon.classList.remove("playing");
-            if (playBtnIcon) playBtnIcon.className = "fas fa-play";
-            if (statusPill) {
-                statusPill.innerText = "Play";
-                statusPill.style.background = "rgba(229, 169, 59, 0.85)";
-            }
-            if (musicBar) musicBar.classList.add("pulse-glow");
+        if (discIcon) discIcon.classList.toggle("playing", playing);
+        if (playBtnIcon) playBtnIcon.className = playing ? "fas fa-pause" : "fas fa-play";
+        if (playToggleBtn) playToggleBtn.setAttribute("aria-label", playing ? "Pause song" : "Play song");
+        if (stateText) stateText.textContent = playing ? "Now playing" : "Tap to play";
+        if (musicBar) {
+            musicBar.classList.toggle("is-playing", playing);
+            musicBar.classList.toggle("pulse-glow", !playing);
         }
     }
 
@@ -203,6 +195,59 @@ document.addEventListener("DOMContentLoaded", function () {
             pauseMusic();
             musicBar.style.display = "none";
         });
+    }
+
+    // The song and the video invitation never play over each other
+    const heroVideo = document.getElementById("heroWeddingVideo");
+    if (heroVideo) {
+        heroVideo.addEventListener("play", pauseMusic);
+    }
+
+    // -------------------------------------------------------------
+    // 1b. Welcome screen: "Open Invitation" starts the song
+    //     (browsers only allow sound after a tap, so we ask first)
+    // -------------------------------------------------------------
+    const gate = document.getElementById("inviteGate");
+    const gateMusicBtn = document.getElementById("gateOpenMusic");
+    const gateSilentBtn = document.getElementById("gateOpenSilent");
+    let gateClosing = false;
+
+    function openInvitation(withMusic) {
+        if (gateClosing || !gate) return;
+        gateClosing = true;
+        if (withMusic) startMusic(); // must run inside the tap
+        document.removeEventListener("keydown", onGateKey);
+        gate.classList.add("is-opening");
+        document.documentElement.classList.add("gate-revealing");
+        if (!reduceMotion) setTimeout(function () { triggerPetalShower(26); }, 450);
+        setTimeout(function () {
+            document.documentElement.classList.remove("gate-on", "gate-revealing");
+            gate.remove();
+        }, reduceMotion ? 50 : 1300);
+    }
+
+    function onGateKey(e) {
+        if (e.key === "Escape") openInvitation(false);
+        // keep keyboard focus inside the welcome screen
+        if (e.key === "Tab" && gateMusicBtn && gateSilentBtn) {
+            const first = gateMusicBtn, last = gateSilentBtn;
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+    }
+
+    if (gate && document.documentElement.classList.contains("gate-on")) {
+        window.weddingGateReady = true;
+        // start downloading the song while the guest reads the welcome screen
+        if (weddingAudio) weddingAudio.preload = "auto";
+        if (gateMusicBtn) {
+            gateMusicBtn.addEventListener("click", function () { openInvitation(true); });
+            gateMusicBtn.focus({ preventScroll: true });
+        }
+        if (gateSilentBtn) gateSilentBtn.addEventListener("click", function () { openInvitation(false); });
+        document.addEventListener("keydown", onGateKey);
+    } else if (gate) {
+        gate.remove();
     }
 
     // -------------------------------------------------------------
@@ -284,13 +329,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // Gentle welcome petal shower, once per visit
-    try {
-        if (!reduceMotion && !sessionStorage.getItem("petalsShown")) {
-            sessionStorage.setItem("petalsShown", "1");
-            setTimeout(function () { triggerPetalShower(22); }, 1400);
-        }
-    } catch (err) { /* storage blocked: skip the welcome shower */ }
+    // (The welcome petal shower now falls when the guest opens the invitation.)
 
     // -------------------------------------------------------------
     // 5. Native Web Share / Share Website Buttons
